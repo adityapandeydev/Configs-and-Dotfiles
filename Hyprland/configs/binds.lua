@@ -28,7 +28,7 @@ hl.bind("ALT + TAB", hl.dsp.focus({ workspace = "previous" }), { repeat_ = true,
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("env OMARCHY_PATH=/home/adityapandey/Aditya/Configs-and-Dotfiles/omarchy /home/adityapandey/Aditya/Configs-and-Dotfiles/omarchy/bin/omarchy-shell shell summon omarchy.menu '{\"menu\":\"apps\"}'"))
 
 -- Window Management
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
@@ -72,7 +72,7 @@ hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 5%+"), { repea
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), { repeat_ = true, locked = true })
 
 -- Clipboard history picker
-hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("env OMARCHY_PATH=/home/adityapandey/Aditya/Configs-and-Dotfiles/omarchy /home/adityapandey/Aditya/Configs-and-Dotfiles/omarchy/bin/omarchy-shell shell summon omarchy.clipboard"))
 
 -- Screenshots
 hl.bind("PRINT", hl.dsp.exec_cmd("grim ~/Pictures/Screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png && notify-send 'Screenshot' 'Saved to ~/Pictures/Screenshots'"))
@@ -91,3 +91,4 @@ hl.bind(mainMod .. " + V", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("code"))
 hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd("/home/adityapandey/.local/bin/zed"))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("killall wayle || wayle panel start"))
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("env OMARCHY_PATH=/home/adityapandey/Aditya/Configs-and-Dotfiles/omarchy /home/adityapandey/Aditya/Configs-and-Dotfiles/omarchy/bin/omarchy-shell shell summon omarchy.menu '{\"menu\":\"style.theme\"}'"))
