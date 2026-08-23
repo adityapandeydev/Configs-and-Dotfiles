@@ -1,0 +1,125 @@
+#!/bin/bash
+
+# Directories
+THEMES_DIR="$HOME/Aditya/Configs-and-Dotfiles/omarchy/themes"
+WAYLE_CONFIG="$HOME/Aditya/Configs-and-Dotfiles/wayle/config.toml"
+STARSHIP_CONFIG="$HOME/Aditya/Configs-and-Dotfiles/shell/Starship/starship.toml"
+STARSHIP_CATPPUCCIN="$HOME/Aditya/Configs-and-Dotfiles/shell/Starship/starship.catppuccin.toml"
+
+if [ -n "$1" ]; then
+    selected_theme="$1"
+else
+    # Get theme list
+    themes=$(ls "$THEMES_DIR")
+    # Select theme with rofi
+    selected_theme=$(echo "$themes" | rofi -dmenu -p "Select Theme:")
+fi
+
+if [ -z "$selected_theme" ]; then
+    exit 0
+fi
+
+colors_file="$THEMES_DIR/$selected_theme/colors.toml"
+
+if [ ! -f "$colors_file" ]; then
+    echo "No colors.toml found for $selected_theme"
+    exit 1
+fi
+
+# Parse colors
+bg=$(grep -E '^background ' "$colors_file" | cut -d'"' -f2)
+surface=$(grep -E '^lighter_background ' "$colors_file" | cut -d'"' -f2)
+elevated=$(grep -E '^selection ' "$colors_file" | cut -d'"' -f2)
+fg=$(grep -E '^foreground ' "$colors_file" | cut -d'"' -f2)
+fg_muted=$(grep -E '^dark_foreground ' "$colors_file" | cut -d'"' -f2)
+primary=$(grep -E '^accent ' "$colors_file" | cut -d'"' -f2)
+red=$(grep -E '^red ' "$colors_file" | cut -d'"' -f2)
+yellow=$(grep -E '^yellow ' "$colors_file" | cut -d'"' -f2)
+green=$(grep -E '^green ' "$colors_file" | cut -d'"' -f2)
+blue=$(grep -E '^blue ' "$colors_file" | cut -d'"' -f2)
+magenta=$(grep -E '^magenta ' "$colors_file" | cut -d'"' -f2)
+
+# Handle cases where some might be missing
+[ -z "$surface" ] && surface="$bg"
+[ -z "$elevated" ] && elevated="$bg"
+[ -z "$primary" ] && primary="$blue"
+
+if [[ "$selected_theme" == "catppuccin"* ]]; then
+    bg="#1e1e2e"
+fi
+
+# Update Wayle Config
+sed -i "s/^bg = \".*\"/bg = \"$bg\"/" "$WAYLE_CONFIG"
+sed -i "s/^surface = \".*\"/surface = \"$surface\"/" "$WAYLE_CONFIG"
+sed -i "s/^elevated = \".*\"/elevated = \"$elevated\"/" "$WAYLE_CONFIG"
+sed -i "s/^fg = \".*\"/fg = \"$fg\"/" "$WAYLE_CONFIG"
+sed -i "s/^fg-muted = \".*\"/fg-muted = \"$fg_muted\"/" "$WAYLE_CONFIG"
+sed -i "s/^primary = \".*\"/primary = \"$primary\"/" "$WAYLE_CONFIG"
+sed -i "s/^red = \".*\"/red = \"$red\"/" "$WAYLE_CONFIG"
+sed -i "s/^yellow = \".*\"/yellow = \"$yellow\"/" "$WAYLE_CONFIG"
+sed -i "s/^green = \".*\"/green = \"$green\"/" "$WAYLE_CONFIG"
+sed -i "s/^blue = \".*\"/blue = \"$blue\"/" "$WAYLE_CONFIG"
+
+# Update Starship Config
+if [[ "$selected_theme" == "catppuccin"* ]]; then
+    cp "$STARSHIP_CATPPUCCIN" "$STARSHIP_CONFIG"
+else
+    cat > "$STARSHIP_CONFIG" <<EOF
+"\$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+[]($primary)\\
+\$os\\
+\$username\\
+[](bg:$elevated fg:$primary)\\
+\$directory\\
+[](bg:$surface fg:$elevated)\\
+\$git_branch\\
+\$git_status\\
+[](fg:$surface bg:$bg)\\
+\$c\\
+\$rust\\
+\$golang\\
+\$nodejs\\
+\$python\\
+[](fg:$bg bg:$fg_muted)\\
+\$time\\
+[ ](fg:$fg_muted)\\
+\$line_break\$character"""
+
+[os]
+disabled = false
+style = "bg:$primary fg:$bg"
+
+[username]
+show_always = true
+style_user = "bg:$primary fg:$bg"
+style_root = "bg:$primary fg:$bg"
+format = '[ \$user ](\$style)'
+
+[directory]
+style = "fg:$fg bg:$elevated"
+format = "[ \$path ](\$style)"
+
+[git_branch]
+style = "bg:$surface fg:$primary"
+format = '[[  \$branch ](fg:$primary bg:$surface)](\$style)'
+
+[git_status]
+style = "bg:$surface fg:$primary"
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:$fg_muted fg:$bg"
+format = '[[  \$time ](fg:$bg bg:$fg_muted)](\$style)'
+
+[character]
+disabled = false
+success_symbol = '[[➜](bold fg:$primary) ❯]($primary)'
+error_symbol = '[[➜](bold fg:$red) ❯]($primary)'
+EOF
+fi
+
+killall wayle || true
+nohup wayle panel start >/dev/null 2>&1 &
