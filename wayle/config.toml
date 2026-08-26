@@ -29,16 +29,16 @@ right = [
 ]
 
 [styling.palette]
-bg = "#11111b"
-surface = "#181825"
-elevated = "#1e1e2e"
-fg = "#cdd6f4"
-fg-muted = "#bac2de"
-primary = "#b4befe"
-red = "#f38ba8"
-yellow = "#f9e2af"
-green = "#a6e3a1"
-blue = "#89b4fa"
+bg = "#2d353b"
+surface = "#343f44"
+elevated = "#3d484d"
+fg = "#d3c6aa"
+fg-muted = "#4f585e"
+primary = "#7fbbb3"
+red = "#e67e80"
+yellow = "#dbbc7f"
+green = "#a7c080"
+blue = "#7fbbb3"
 
 [modules.battery]
 border-color = "red"
@@ -73,6 +73,7 @@ display-mode = "icon"
 app-icons-show = true
 active-color = "primary"
 inactive-color = "fg-muted"
+# inactive-color removed
 
 [modules.microphone]
 border-color = "yellow"

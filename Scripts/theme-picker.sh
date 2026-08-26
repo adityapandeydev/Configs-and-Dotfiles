@@ -48,8 +48,34 @@ if [[ "$selected_theme" == "catppuccin"* ]]; then
     bg="#11111b"
     surface="#181825"
     elevated="#1e1e2e"
-    primary="#b4befe"
+    fg="#cdd6f4"
     fg_muted="#bac2de"
+    primary="#b4befe"
+    red="#f38ba8"
+    yellow="#f9e2af"
+    green="#a6e3a1"
+    blue="#74c7ec"
+    
+    # Restore exact catppuccin colors for Wayle modules
+    sed -i 's/active-color = .*/active-color = "#fab387"/' "$WAYLE_CONFIG"
+    sed -i 's/inactive-color = .*/# inactive-color removed/' "$WAYLE_CONFIG"
+    sed -i '/\[modules.microphone\]/,/scroll-up/ s/border-color = .*/border-color = "#fab387"/' "$WAYLE_CONFIG"
+    sed -i '/\[modules.microphone\]/,/scroll-up/ s/icon-bg-color = .*/icon-bg-color = "#fab387"/' "$WAYLE_CONFIG"
+    sed -i '/\[modules.microphone\]/,/scroll-up/ s/label-color = .*/label-color = "#fab387"/' "$WAYLE_CONFIG"
+    
+    sed -i '/\[modules.volume\]/,/scroll-up/ s/border-color = .*/border-color = "#fab387"/' "$WAYLE_CONFIG"
+    sed -i '/\[modules.volume\]/,/scroll-up/ s/icon-bg-color = .*/icon-bg-color = "#fab387"/' "$WAYLE_CONFIG"
+    sed -i '/\[modules.volume\]/,/scroll-up/ s/label-color = .*/label-color = "#fab387"/' "$WAYLE_CONFIG"
+else
+    # Use dynamic palette colors for other themes (like Everforest) so they remain visible
+    sed -i 's/active-color = .*/active-color = "primary"\ninactive-color = "fg-muted"/' "$WAYLE_CONFIG"
+    sed -i '/\[modules.microphone\]/,/scroll-up/ s/border-color = .*/border-color = "yellow"/' "$WAYLE_CONFIG"
+    sed -i '/\[modules.microphone\]/,/scroll-up/ s/icon-bg-color = .*/icon-bg-color = "yellow"/' "$WAYLE_CONFIG"
+    sed -i '/\[modules.microphone\]/,/scroll-up/ s/label-color = .*/label-color = "yellow"/' "$WAYLE_CONFIG"
+    
+    sed -i '/\[modules.volume\]/,/scroll-up/ s/border-color = .*/border-color = "yellow"/' "$WAYLE_CONFIG"
+    sed -i '/\[modules.volume\]/,/scroll-up/ s/icon-bg-color = .*/icon-bg-color = "yellow"/' "$WAYLE_CONFIG"
+    sed -i '/\[modules.volume\]/,/scroll-up/ s/label-color = .*/label-color = "yellow"/' "$WAYLE_CONFIG"
 fi
 
 # Update Neovim Theme (LazyVim colorscheme)
