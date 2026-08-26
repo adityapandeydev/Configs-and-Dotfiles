@@ -108,81 +108,103 @@ else
 "\$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
-[](\$red)\\
+[]($red)\\
 \$os\\
 \$username\\
-[](bg:\$yellow fg:\$red)\\
+[](bg:$yellow fg:$red)\\
 \$directory\\
-[](bg:\$green fg:\$yellow)\\
+[](bg:$green fg:$yellow)\\
 \$git_branch\\
 \$git_status\\
-[](fg:\$green bg:\$blue)\\
+[](fg:$green bg:$blue)\\
 \$c\\
 \$rust\\
 \$golang\\
 \$nodejs\\
 \$python\\
-[](fg:\$blue bg:\$magenta)\\
+[](fg:$blue bg:$magenta)\\
 \$time\\
-[ ](fg:\$magenta)\\
+[ ](fg:$magenta)\\
 \$line_break\$character"""
 
 [os]
 disabled = false
-style = "bg:\$red fg:\$bg"
+style = "bg:$red fg:$bg"
+
+[os.symbols]
+Windows = ""
+Ubuntu = "󰕈"
+SUSE = ""
+Raspbian = "󰐿"
+Mint = "󰣭"
+Macos = "󰀵"
+Manjaro = ""
+Linux = "󰌽"
+Gentoo = "󰣨"
+Fedora = "󰣛"
+Alpine = ""
+Amazon = ""
+Android = ""
+Arch = "󰣇"
+CachyOS = "󰣇"
+Artix = "󰣇"
+CentOS = ""
+Debian = "󰣚"
+Redhat = "󱄛"
+RedHatEnterprise = "󱄛"
 
 [username]
 show_always = true
-style_user = "bg:\$red fg:\$bg"
-style_root = "bg:\$red fg:\$bg"
+style_user = "bg:$red fg:$bg"
+style_root = "bg:$red fg:$bg"
 format = '[ \$user ](\$style)'
 
 [directory]
-style = "fg:\$bg bg:\$yellow"
+style = "fg:$bg bg:$yellow"
 format = "[ \$path ](\$style)"
 
 [git_branch]
-style = "bg:\$green fg:\$bg"
-format = '[[  \$branch ](fg:\$bg bg:\$green)](\$style)'
+style = "bg:$green fg:$bg"
+format = '[[  \$branch ](fg:$bg bg:$green)](\$style)'
 
 [git_status]
-style = "bg:\$green fg:\$bg"
+style = "bg:$green fg:$bg"
 
 [time]
 disabled = false
 time_format = "%R"
-style = "bg:\$magenta fg:\$bg"
-format = '[[  \$time ](fg:\$bg bg:\$magenta)](\$style)'
+style = "bg:$magenta fg:$bg"
+format = '[[  \$time ](fg:$bg bg:$magenta)](\$style)'
 
 [character]
 disabled = false
-success_symbol = '[[➜](bold fg:\$primary) ❯](\$primary)'
-error_symbol = '[[➜](bold fg:\$red) ❯](\$primary)'
+success_symbol = '[[➜](bold fg:$primary) ❯]($primary)'
+error_symbol = '[[➜](bold fg:$red) ❯]($primary)'
 
 [c]
 symbol = ""
-style = "bg:\$blue"
-format = '[[ \$symbol( \$version) ](fg:\$bg bg:\$blue)](\$style)'
+style = "bg:$blue"
+format = '[[ \$symbol( \$version) ](fg:$bg bg:$blue)](\$style)'
 
 [rust]
 symbol = ""
-style = "bg:\$blue"
-format = '[[ \$symbol( \$version) ](fg:\$bg bg:\$blue)](\$style)'
+style = "bg:$blue"
+format = '[[ \$symbol( \$version) ](fg:$bg bg:$blue)](\$style)'
 
 [golang]
 symbol = ""
-style = "bg:\$blue"
-format = '[[ \$symbol( \$version) ](fg:\$bg bg:\$blue)](\$style)'
+style = "bg:$blue"
+format = '[[ \$symbol( \$version) ](fg:$bg bg:$blue)](\$style)'
 
 [nodejs]
 symbol = ""
-style = "bg:\$blue"
-format = '[[ \$symbol( \$version) ](fg:\$bg bg:\$blue)](\$style)'
+style = "bg:$blue"
+format = '[[ \$symbol( \$version) ](fg:$bg bg:$blue)](\$style)'
 
 [python]
 symbol = ""
-style = "bg:\$blue"
-format = '[[ \$symbol( \$version) ](fg:\$bg bg:\$blue)](\$style)'
+style = "bg:$blue"
+format = '[[ \$symbol( \$version) ](fg:$bg bg:$blue)](\$style)'
 
 EOF
 fi
