@@ -268,7 +268,7 @@ Item {
   // shell started shows up without restarting it.
   readonly property var providers: ({
     "themes": {
-      script: "ls ~/Aditya/Configs-and-Dotfiles/omarchy/themes/ | while read -r t; do printf '%s\\t%s\\t\\n' \"$t\" \"$t\"; done",
+      script: "ls ~/Aditya/Configs-and-Dotfiles/themes/ | while read -r t; do printf '%s\\t%s\\t\\n' \"$t\" \"$t\"; done",
       icon: "󰸌",
       volatile: true,
       actionFor: function(value) { return "/home/adityapandey/Aditya/Configs-and-Dotfiles/Scripts/theme-picker.sh " + Util.shellQuote(value) }

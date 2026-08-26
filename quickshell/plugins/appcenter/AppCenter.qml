@@ -54,7 +54,7 @@ Item {
     var entries = appLibrary.sortedEntries(filterText)
     displayModel.clear()
     for (var i = 0; i < entries.length; i++) {
-      var e = entries[i].entry
+      var e = entries[i]
       displayModel.append({
         appId: e.id || "",
         label: e.name || "",
