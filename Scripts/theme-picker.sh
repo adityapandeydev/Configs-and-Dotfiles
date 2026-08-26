@@ -45,7 +45,16 @@ magenta=$(grep -E '^magenta ' "$colors_file" | cut -d'"' -f2)
 [ -z "$primary" ] && primary="$blue"
 
 if [[ "$selected_theme" == "catppuccin"* ]]; then
-    bg="#1e1e2e"
+    bg="#11111b"
+    surface="#181825"
+    elevated="#1e1e2e"
+    primary="#b4befe"
+    fg_muted="#bac2de"
+fi
+
+# Update Neovim Theme (LazyVim colorscheme)
+if [[ -f "$THEMES_DIR/$selected_theme/neovim.lua" ]]; then
+    cp "$THEMES_DIR/$selected_theme/neovim.lua" "$HOME/Aditya/Configs-and-Dotfiles/nvim/lua/plugins/theme.lua"
 fi
 
 # Update Wayle Config

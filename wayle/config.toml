@@ -29,12 +29,12 @@ right = [
 ]
 
 [styling.palette]
-bg = "#1e1e2e"
-surface = "#313244"
-elevated = "#45475a"
+bg = "#11111b"
+surface = "#181825"
+elevated = "#1e1e2e"
 fg = "#cdd6f4"
-fg-muted = "#6c7086"
-primary = "#89b4fa"
+fg-muted = "#bac2de"
+primary = "#b4befe"
 red = "#f38ba8"
 yellow = "#f9e2af"
 green = "#a6e3a1"
@@ -71,12 +71,13 @@ dropdown-logout-command = "uwsm stop"
 min-workspace-count = 255
 display-mode = "icon"
 app-icons-show = true
-active-color = "#fab387"
+active-color = "primary"
+inactive-color = "fg-muted"
 
 [modules.microphone]
-border-color = "#fab387"
-icon-bg-color = "#fab387"
-label-color = "#fab387"
+border-color = "yellow"
+icon-bg-color = "yellow"
+label-color = "yellow"
 scroll-up = "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 5%+"
 scroll-down = "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-"
 
@@ -101,9 +102,9 @@ icon-bg-color = "yellow"
 label-color = "yellow"
 
 [modules.volume]
-border-color = "#fab387"
-icon-bg-color = "#fab387"
-label-color = "#fab387"
+border-color = "yellow"
+icon-bg-color = "yellow"
+label-color = "yellow"
 scroll-up = "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"
 scroll-down = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
 

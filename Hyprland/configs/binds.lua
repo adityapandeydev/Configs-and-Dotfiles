@@ -28,7 +28,7 @@ hl.bind("ALT + TAB", hl.dsp.focus({ workspace = "previous" }), { repeat_ = true,
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("/home/adityapandey/Aditya/Configs-and-Dotfiles/Scripts/quickshell-ipc.sh shell summon omarchy.menu '{\"menu\":\"apps\"}'"))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("/home/adityapandey/Aditya/Configs-and-Dotfiles/Scripts/quickshell-ipc.sh shell summon omarchy.appcenter"))
 
 -- Window Management
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))

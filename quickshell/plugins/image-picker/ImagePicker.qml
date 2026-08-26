@@ -49,7 +49,7 @@ Item {
   onOpenedChanged: if (!opened) layoutSettled = false
 
   function scriptPath(name) {
-    return omarchyPath + "/shell/plugins/image-picker/" + name
+    return omarchyPath + "/plugins/image-picker/" + name
   }
 
   function focusPicker() {
