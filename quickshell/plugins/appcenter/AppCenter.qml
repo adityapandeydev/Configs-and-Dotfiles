@@ -56,10 +56,10 @@ Item {
     for (var i = 0; i < entries.length; i++) {
       var e = entries[i]
       displayModel.append({
-        appId: e.id || "",
-        label: e.name || "",
-        appIcon: e.icon || "",
-        detail: appLibrary.entrySubtext(e) || ""
+        appId: e.entry.id || "",
+        label: e.entry.name || "",
+        appIcon: e.entry.icon || "",
+        detail: appLibrary.entrySubtext(e.entry) || ""
       })
     }
     if (selectedIndex >= displayModel.count) selectedIndex = Math.max(0, displayModel.count - 1)
@@ -212,7 +212,7 @@ Item {
               y: Style.space(16)
               width: Style.space(64)
               height: Style.space(64)
-              source: root.appLibrary ? root.appLibrary.iconSource(appIcon) : ""
+              source: root.appLibrary ? root.appLibrary.iconSource(model.appIcon) : ""
               asynchronous: true
               sourceSize.width: width * Screen.devicePixelRatio
               sourceSize.height: height * Screen.devicePixelRatio
@@ -226,7 +226,7 @@ Item {
               anchors.right: parent.right
               anchors.leftMargin: Style.space(8)
               anchors.rightMargin: Style.space(8)
-              text: label
+              text: model.label
               color: root.selectedIndex === index ? root.selectedText : root.foreground
               font.family: Style.font.menuFamily || ""
               font.pixelSize: Style.font.body || 14

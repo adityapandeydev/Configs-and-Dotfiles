@@ -225,6 +225,10 @@ fi
 colors_b64=$(base64 -w 0 "$colors_file")
 "$HOME/Aditya/Configs-and-Dotfiles/Scripts/quickshell-ipc.sh" shell applyTheme "$colors_b64" ""
 
+# Save theme for Quickshell restarts
+mkdir -p "$HOME/.local/state/omarchy/current"
+ln -sfn "$THEMES_DIR/$selected_theme" "$HOME/.local/state/omarchy/current/theme"
+
 # Restart Wayle
 killall wayle || true
 nohup wayle panel start >/dev/null 2>&1 &

@@ -1,28 +1,28 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
-[](#e67e80)\
+[](#f7768e)\
 $os\
 $username\
-[](bg:#dbbc7f fg:#e67e80)\
+[](bg:#e0af68 fg:#f7768e)\
 $directory\
-[](bg:#a7c080 fg:#dbbc7f)\
+[](bg:#9ece6a fg:#e0af68)\
 $git_branch\
 $git_status\
-[](fg:#a7c080 bg:#7fbbb3)\
+[](fg:#9ece6a bg:#7aa2f7)\
 $c\
 $rust\
 $golang\
 $nodejs\
 $python\
-[](fg:#7fbbb3 bg:#d699b6)\
+[](fg:#7aa2f7 bg:#ad8ee6)\
 $time\
-[ ](fg:#d699b6)\
+[ ](fg:#ad8ee6)\
 $line_break$character"""
 
 [os]
 disabled = false
-style = "bg:#e67e80 fg:#2d353b"
+style = "bg:#f7768e fg:#1a1b26"
 
 [os.symbols]
 Windows = ""
@@ -48,66 +48,66 @@ RedHatEnterprise = "󱄛"
 
 [username]
 show_always = true
-style_user = "bg:#e67e80 fg:#2d353b"
-style_root = "bg:#e67e80 fg:#2d353b"
+style_user = "bg:#f7768e fg:#1a1b26"
+style_root = "bg:#f7768e fg:#1a1b26"
 format = '[ $user ]($style)'
 
 [directory]
-style = "fg:#2d353b bg:#dbbc7f"
+style = "fg:#1a1b26 bg:#e0af68"
 format = "[ $path ]($style)"
 
 [git_branch]
-style = "bg:#a7c080 fg:#2d353b"
-format = '[[  $branch ](fg:#2d353b bg:#a7c080)]($style)'
+style = "bg:#9ece6a fg:#1a1b26"
+format = '[[  $branch ](fg:#1a1b26 bg:#9ece6a)]($style)'
 
 [git_status]
 disabled = false
-style = "bg:#a7c080 fg:#2d353b"
-format = '[[($all_status$ahead_behind )](fg:#2d353b bg:#a7c080)]($style)'
-up_to_date = '[ ✓](bg:#a7c080 fg:#2d353b)'
-untracked = '[?($count)](bg:#a7c080 fg:#2d353b)'
-stashed = '[$](bg:#a7c080 fg:#2d353b)'
-modified = '[!($count)](bg:#a7c080 fg:#2d353b)'
-renamed = '[»($count)](bg:#a7c080 fg:#2d353b)'
-deleted = '[✘($count)](bg:#a7c080 fg:#2d353b)'
-staged = '[++($count)](bg:#a7c080 fg:#2d353b)'
-ahead = '[⇡($count)](bg:#a7c080 fg:#2d353b)'
-diverged = '⇕[(bg:#a7c080 fg:#2d353b)[⇡($ahead_count)](bg:#a7c080 fg:#2d353b)[⇣($behind_count)](bg:#a7c080 fg:#2d353b)](bg:#a7c080 fg:#2d353b)'
-behind = '[⇣($count)](bg:#a7c080 fg:#2d353b)'
+style = "bg:#9ece6a fg:#1a1b26"
+format = '[[($all_status$ahead_behind )](fg:#1a1b26 bg:#9ece6a)]($style)'
+up_to_date = '[ ✓](bg:#9ece6a fg:#1a1b26)'
+untracked = '[?($count)](bg:#9ece6a fg:#1a1b26)'
+stashed = '[$](bg:#9ece6a fg:#1a1b26)'
+modified = '[!($count)](bg:#9ece6a fg:#1a1b26)'
+renamed = '[»($count)](bg:#9ece6a fg:#1a1b26)'
+deleted = '[✘($count)](bg:#9ece6a fg:#1a1b26)'
+staged = '[++($count)](bg:#9ece6a fg:#1a1b26)'
+ahead = '[⇡($count)](bg:#9ece6a fg:#1a1b26)'
+diverged = '⇕[(bg:#9ece6a fg:#1a1b26)[⇡($ahead_count)](bg:#9ece6a fg:#1a1b26)[⇣($behind_count)](bg:#9ece6a fg:#1a1b26)](bg:#9ece6a fg:#1a1b26)'
+behind = '[⇣($count)](bg:#9ece6a fg:#1a1b26)'
 
 [time]
 disabled = false
 time_format = "%R"
-style = "bg:#d699b6 fg:#2d353b"
-format = '[[  $time ](fg:#2d353b bg:#d699b6)]($style)'
+style = "bg:#ad8ee6 fg:#1a1b26"
+format = '[[  $time ](fg:#1a1b26 bg:#ad8ee6)]($style)'
 
 [character]
 disabled = false
-success_symbol = '[[➜](bold fg:#7fbbb3) ❯](#7fbbb3)'
-error_symbol = '[[➜](bold fg:#e67e80) ❯](#7fbbb3)'
+success_symbol = '[[➜](bold fg:#7aa2f7) ❯](#7aa2f7)'
+error_symbol = '[[➜](bold fg:#f7768e) ❯](#7aa2f7)'
 
 [c]
 symbol = ""
-style = "bg:#7fbbb3"
-format = '[[ $symbol( $version) ](fg:#2d353b bg:#7fbbb3)]($style)'
+style = "bg:#7aa2f7"
+format = '[[ $symbol( $version) ](fg:#1a1b26 bg:#7aa2f7)]($style)'
 
 [rust]
 symbol = ""
-style = "bg:#7fbbb3"
-format = '[[ $symbol( $version) ](fg:#2d353b bg:#7fbbb3)]($style)'
+style = "bg:#7aa2f7"
+format = '[[ $symbol( $version) ](fg:#1a1b26 bg:#7aa2f7)]($style)'
 
 [golang]
 symbol = ""
-style = "bg:#7fbbb3"
-format = '[[ $symbol( $version) ](fg:#2d353b bg:#7fbbb3)]($style)'
+style = "bg:#7aa2f7"
+format = '[[ $symbol( $version) ](fg:#1a1b26 bg:#7aa2f7)]($style)'
 
 [nodejs]
 symbol = ""
-style = "bg:#7fbbb3"
-format = '[[ $symbol( $version) ](fg:#2d353b bg:#7fbbb3)]($style)'
+style = "bg:#7aa2f7"
+format = '[[ $symbol( $version) ](fg:#1a1b26 bg:#7aa2f7)]($style)'
 
 [python]
 symbol = ""
-style = "bg:#7fbbb3"
-format = '[[ $symbol( $version) ](fg:#2d353b bg:#7fbbb3)]($style)'
+style = "bg:#7aa2f7"
+format = '[[ $symbol( $version) ](fg:#1a1b26 bg:#7aa2f7)]($style)'
 
