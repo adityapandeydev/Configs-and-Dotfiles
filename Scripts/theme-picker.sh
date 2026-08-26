@@ -168,7 +168,19 @@ style = "bg:$green fg:$bg"
 format = '[[  \$branch ](fg:$bg bg:$green)](\$style)'
 
 [git_status]
+disabled = false
 style = "bg:$green fg:$bg"
+format = '[[(\$all_status\$ahead_behind )](fg:$bg bg:$green)](\$style)'
+up_to_date = '[ ✓](bg:$green fg:$bg)'
+untracked = '[?(\$count)](bg:$green fg:$bg)'
+stashed = '[\$](bg:$green fg:$bg)'
+modified = '[!(\$count)](bg:$green fg:$bg)'
+renamed = '[»(\$count)](bg:$green fg:$bg)'
+deleted = '[✘(\$count)](bg:$green fg:$bg)'
+staged = '[++(\$count)](bg:$green fg:$bg)'
+ahead = '[⇡(\$count)](bg:$green fg:$bg)'
+diverged = '⇕[(bg:$green fg:$bg)[⇡(\$ahead_count)](bg:$green fg:$bg)[⇣(\$behind_count)](bg:$green fg:$bg)](bg:$green fg:$bg)'
+behind = '[⇣(\$count)](bg:$green fg:$bg)'
 
 [time]
 disabled = false
