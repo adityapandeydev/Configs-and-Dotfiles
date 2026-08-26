@@ -44,7 +44,7 @@ magenta=$(grep -E '^magenta ' "$colors_file" | cut -d'"' -f2)
 [ -z "$elevated" ] && elevated="$bg"
 [ -z "$primary" ] && primary="$blue"
 
-if [[ "$selected_theme" == "catppuccin"* ]]; then
+if [[ "$selected_theme" == "catppuccin" ]]; then
     bg="#11111b"
     surface="#181825"
     elevated="#1e1e2e"
@@ -161,5 +161,10 @@ error_symbol = '[[➜](bold fg:$red) ❯]($primary)'
 EOF
 fi
 
+# Update Quickshell Theme
+colors_b64=$(base64 -w 0 "$colors_file")
+"$HOME/Aditya/Configs-and-Dotfiles/Scripts/quickshell-ipc.sh" shell applyTheme "$colors_b64" ""
+
+# Restart Wayle
 killall wayle || true
 nohup wayle panel start >/dev/null 2>&1 &
