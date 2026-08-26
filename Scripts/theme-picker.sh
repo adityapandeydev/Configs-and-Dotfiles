@@ -108,56 +108,82 @@ else
 "\$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
-[]($primary)\\
+[](\$red)\\
 \$os\\
 \$username\\
-[](bg:$elevated fg:$primary)\\
+[](bg:\$yellow fg:\$red)\\
 \$directory\\
-[](bg:$surface fg:$elevated)\\
+[](bg:\$green fg:\$yellow)\\
 \$git_branch\\
 \$git_status\\
-[](fg:$surface bg:$bg)\\
+[](fg:\$green bg:\$blue)\\
 \$c\\
 \$rust\\
 \$golang\\
 \$nodejs\\
 \$python\\
-[](fg:$bg bg:$fg_muted)\\
+[](fg:\$blue bg:\$magenta)\\
 \$time\\
-[ ](fg:$fg_muted)\\
+[ ](fg:\$magenta)\\
 \$line_break\$character"""
 
 [os]
 disabled = false
-style = "bg:$primary fg:$bg"
+style = "bg:\$red fg:\$bg"
 
 [username]
 show_always = true
-style_user = "bg:$primary fg:$bg"
-style_root = "bg:$primary fg:$bg"
+style_user = "bg:\$red fg:\$bg"
+style_root = "bg:\$red fg:\$bg"
 format = '[ \$user ](\$style)'
 
 [directory]
-style = "fg:$fg bg:$elevated"
+style = "fg:\$bg bg:\$yellow"
 format = "[ \$path ](\$style)"
 
 [git_branch]
-style = "bg:$surface fg:$primary"
-format = '[[  \$branch ](fg:$primary bg:$surface)](\$style)'
+style = "bg:\$green fg:\$bg"
+format = '[[  \$branch ](fg:\$bg bg:\$green)](\$style)'
 
 [git_status]
-style = "bg:$surface fg:$primary"
+style = "bg:\$green fg:\$bg"
 
 [time]
 disabled = false
 time_format = "%R"
-style = "bg:$fg_muted fg:$bg"
-format = '[[  \$time ](fg:$bg bg:$fg_muted)](\$style)'
+style = "bg:\$magenta fg:\$bg"
+format = '[[  \$time ](fg:\$bg bg:\$magenta)](\$style)'
 
 [character]
 disabled = false
-success_symbol = '[[➜](bold fg:$primary) ❯]($primary)'
-error_symbol = '[[➜](bold fg:$red) ❯]($primary)'
+success_symbol = '[[➜](bold fg:\$primary) ❯](\$primary)'
+error_symbol = '[[➜](bold fg:\$red) ❯](\$primary)'
+
+[c]
+symbol = ""
+style = "bg:\$blue"
+format = '[[ \$symbol( \$version) ](fg:\$bg bg:\$blue)](\$style)'
+
+[rust]
+symbol = ""
+style = "bg:\$blue"
+format = '[[ \$symbol( \$version) ](fg:\$bg bg:\$blue)](\$style)'
+
+[golang]
+symbol = ""
+style = "bg:\$blue"
+format = '[[ \$symbol( \$version) ](fg:\$bg bg:\$blue)](\$style)'
+
+[nodejs]
+symbol = ""
+style = "bg:\$blue"
+format = '[[ \$symbol( \$version) ](fg:\$bg bg:\$blue)](\$style)'
+
+[python]
+symbol = ""
+style = "bg:\$blue"
+format = '[[ \$symbol( \$version) ](fg:\$bg bg:\$blue)](\$style)'
+
 EOF
 fi
 
