@@ -58,7 +58,7 @@ Item {
       displayModel.append({
         appId: e.id || "",
         label: e.name || "",
-        icon: e.icon || "",
+        appIcon: e.icon || "",
         detail: appLibrary.entrySubtext(e) || ""
       })
     }
@@ -212,7 +212,7 @@ Item {
               y: Style.space(16)
               width: Style.space(64)
               height: Style.space(64)
-              source: root.appLibrary ? root.appLibrary.iconSource(icon) : ""
+              source: root.appLibrary ? root.appLibrary.iconSource(appIcon) : ""
               asynchronous: true
               sourceSize.width: width * Screen.devicePixelRatio
               sourceSize.height: height * Screen.devicePixelRatio
