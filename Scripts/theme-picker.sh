@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Directories
-THEMES_DIR="$HOME/Aditya/Configs-and-Dotfiles/omarchy/themes"
+THEMES_DIR="$HOME/Aditya/Configs-and-Dotfiles/themes"
 WAYLE_CONFIG="$HOME/Aditya/Configs-and-Dotfiles/wayle/config.toml"
 STARSHIP_CONFIG="$HOME/Aditya/Configs-and-Dotfiles/shell/Starship/starship.toml"
 STARSHIP_CATPPUCCIN="$HOME/Aditya/Configs-and-Dotfiles/shell/Starship/starship.catppuccin.toml"

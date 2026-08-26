@@ -4,7 +4,7 @@ hl.on("hyprland.start", function()
     -- Daemons and background services
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd("/home/adityapandey/.config/Scripts/wallpaper-init.sh")
-    hl.exec_cmd("env OMARCHY_PATH=/home/adityapandey/Aditya/Configs-and-Dotfiles/omarchy quickshell -p /home/adityapandey/Aditya/Configs-and-Dotfiles/omarchy/shell")
+    hl.exec_cmd("quickshell -p /home/adityapandey/Aditya/Configs-and-Dotfiles/quickshell")
     hl.exec_cmd("wayle panel start")
     hl.exec_cmd("nm-applet --indicator")
     hl.exec_cmd("blueman-applet")

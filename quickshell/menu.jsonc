@@ -1,0 +1,11 @@
+{
+  // Standalone Quickshell Menu
+  
+  // Root Menu
+  "apps": {"icon":"󰀻","label":"Apps","aliases":["app","applications"],"provider":"apps"},
+  "style": {"icon":"","label":"Style"},
+  "clipboard": {"icon":"","label":"Clipboard","action":"qs ipc -p ~/Aditya/Configs-and-Dotfiles/quickshell call shell summon omarchy.clipboard"},
+
+  // Style
+  "style.theme": {"icon":"󰸌","label":"Theme","aliases":["theme","themes"],"provider":"themes"}
+}
