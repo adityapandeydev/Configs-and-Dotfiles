@@ -57,8 +57,8 @@ if [[ "$selected_theme" == "catppuccin"* ]]; then
     blue="#74c7ec"
     
     # Restore exact catppuccin colors for Wayle modules
+    sed -i '/inactive-color/d' "$WAYLE_CONFIG"
     sed -i 's/active-color = .*/active-color = "#fab387"/' "$WAYLE_CONFIG"
-    sed -i 's/inactive-color = .*/# inactive-color removed/' "$WAYLE_CONFIG"
     sed -i '/\[modules.microphone\]/,/scroll-up/ s/border-color = .*/border-color = "#fab387"/' "$WAYLE_CONFIG"
     sed -i '/\[modules.microphone\]/,/scroll-up/ s/icon-bg-color = .*/icon-bg-color = "#fab387"/' "$WAYLE_CONFIG"
     sed -i '/\[modules.microphone\]/,/scroll-up/ s/label-color = .*/label-color = "#fab387"/' "$WAYLE_CONFIG"
@@ -68,6 +68,8 @@ if [[ "$selected_theme" == "catppuccin"* ]]; then
     sed -i '/\[modules.volume\]/,/scroll-up/ s/label-color = .*/label-color = "#fab387"/' "$WAYLE_CONFIG"
 else
     # Use dynamic palette colors for other themes (like Everforest) so they remain visible
+    # Delete inactive-color first to prevent it from stacking indefinitely!
+    sed -i '/inactive-color/d' "$WAYLE_CONFIG"
     sed -i 's/active-color = .*/active-color = "primary"\ninactive-color = "fg-muted"/' "$WAYLE_CONFIG"
     sed -i '/\[modules.microphone\]/,/scroll-up/ s/border-color = .*/border-color = "yellow"/' "$WAYLE_CONFIG"
     sed -i '/\[modules.microphone\]/,/scroll-up/ s/icon-bg-color = .*/icon-bg-color = "yellow"/' "$WAYLE_CONFIG"
@@ -81,6 +83,9 @@ fi
 # Update Neovim Theme (LazyVim colorscheme)
 if [[ -f "$THEMES_DIR/$selected_theme/neovim.lua" ]]; then
     cp "$THEMES_DIR/$selected_theme/neovim.lua" "$HOME/Aditya/Configs-and-Dotfiles/nvim/lua/plugins/theme.lua"
+else
+    # If the theme doesn't have a Neovim config, remove the file so it falls back to default!
+    rm -f "$HOME/Aditya/Configs-and-Dotfiles/nvim/lua/plugins/theme.lua"
 fi
 
 # Update Wayle Config
