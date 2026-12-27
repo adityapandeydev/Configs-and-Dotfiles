@@ -30,6 +30,11 @@ hl.config({
     },
     input = {
         numlock_by_default = true,
+        -- Scroll like Windows: mouse wheel normal, touchpad content follows fingers
+        natural_scroll = false,
+        touchpad = {
+            natural_scroll = true,
+        },
     },
     dwindle = {
         preserve_split = true,
@@ -72,14 +77,6 @@ hl.window_rule({
     float = true,
     center = true,
     size = { 1200, 700 },
-})
-
--- Layer Rules
--- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/#layer-rules
-hl.layer_rule({
-    name = "rofi-blur",
-    match = { namespace = "rofi" },
-    blur = true,
 })
 
 -- Persistent Workspaces

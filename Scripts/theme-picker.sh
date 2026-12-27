@@ -9,10 +9,9 @@ STARSHIP_CATPPUCCIN="$HOME/Aditya/Configs-and-Dotfiles/shell/Starship/starship.c
 if [ -n "$1" ]; then
     selected_theme="$1"
 else
-    # Get theme list
-    themes=$(ls "$THEMES_DIR")
-    # Select theme with rofi
-    selected_theme=$(echo "$themes" | rofi -dmenu -p "Select Theme:")
+    echo "Usage: theme-picker.sh <theme>"
+    ls "$THEMES_DIR"
+    exit 1
 fi
 
 if [ -z "$selected_theme" ]; then
