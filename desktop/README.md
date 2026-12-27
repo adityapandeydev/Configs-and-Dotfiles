@@ -36,6 +36,10 @@ Any key or script can run the same actions, for example:
 
 A window made fullscreen (F or SHIFT+F) hides everything, the bar too. Each screen edge brings back only its own panel: top the bar, left the workspaces, bottom the dock.
 
+Changing workspace turns a globe (`shell/panels/Globe.qml`): by key, three-finger swipe, the dots on the left or a dock icon. The shader lives in `shell/shaders/`; after editing it run `/usr/lib/qt6/bin/qsb --qt6 -o globe.frag.qsb globe.frag`. Without the shell, Hyprland switches directly.
+
+All colours come from the wallpaper (`shell/common/Palette.js`): its main colour tints the bars and panels, a second one marks what is active, and text is adjusted until it is readable on both.
+
 Each bar item opens only its own control, right under it: Wi-Fi, Bluetooth, brightness, volume, microphone. The CachyOS icon and the battery open the system panel.
 In the Wi-Fi and Bluetooth panel, hold a card to connect and hold the disc to disconnect. Right-click a saved one to forget it.
 

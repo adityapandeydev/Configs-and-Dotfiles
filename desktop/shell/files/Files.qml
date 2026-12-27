@@ -19,7 +19,7 @@ FloatingWindow {
     readonly property string parentPath: up(path)
     readonly property var picked: list.currentItem?.file ?? null
     title: "Files"
-    color: Theme.dark ? "#1e2024" : "#ffffff"
+    color: Theme.page
     implicitWidth: 1100; implicitHeight: 660
     onVisibleChanged: if (!visible) done()
 

@@ -13,7 +13,7 @@ Item {
     Rectangle {
         anchors.fill: parent; anchors.margins: parent.width * 0.04
         visible: root.path === "" || img.status === Image.Error
-        radius: width * 0.26; color: Theme.dark ? "#3a3d43" : "#c9ccd3"
+        radius: width * 0.26; color: Theme.plate
         Text { anchors.centerIn: parent; text: (root.entry?.name || root.fallbackId || "?").charAt(0).toUpperCase(); color: Theme.ink; font.family: Theme.font; font.pixelSize: parent.width * 0.5; font.weight: Font.DemiBold }
     }
 }

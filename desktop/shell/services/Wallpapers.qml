@@ -63,28 +63,19 @@ Singleton {
     }
     Timer { interval: Math.max(1, Settings.wallpaperMinutes) * 60000; running: Settings.wallpaperMinutes > 0; repeat: true; onTriggered: if (Ui.open !== "wallpaper") root.step(1) }
 
-    // Accent: the most colourful of the picture's main colours.
+    // The picture's main colours; common/Palette.js makes the desktop's colours from them.
     // ImageMagick reads it, because Qt refuses very large pictures.
     Connections { target: Settings; function onWallpaperChanged() { root.readColours() } }
     function readColours() {
         if (!Settings.wallpaper || colours.running) return
         colours.done = Settings.wallpaper
-        colours.command = ["magick", "-define", "jpeg:size=128x128", Settings.wallpaper + "[0]", "-resize", "48x48!", "-alpha", "off", "+dither", "-colors", "16", "-depth", "8", "-unique-colors", "txt:-"]
+        colours.command = ["magick", "-define", "jpeg:size=256x256", Settings.wallpaper + "[0]", "-resize", "96x60!", "-alpha", "off", "+dither", "-colors", "32", "-depth", "8", "-format", "%c", "histogram:info:-"]
         colours.running = true
     }
     Process {
         id: colours
         property string done: ""
-        stdout: StdioCollector { onStreamFinished: root.pick(text.match(/#[0-9A-Fa-f]{6}/g) ?? []) }
+        stdout: StdioCollector { onStreamFinished: { const list = text.split("\n").map(l => l.match(/(\d+):.*?(#[0-9A-Fa-f]{6})/)).filter(m => m).map(m => ({ n: Number(m[1]), hex: m[2] })); if (list.length) Theme.colours = list } }
         onExited: if (done !== Settings.wallpaper) root.readColours()
-    }
-    function pick(list) {
-        let best = null, top = 0
-        for (const hex of list) {
-            const c = Qt.color(hex), s = c.hsvSaturation * c.hsvValue * (c.hsvValue > 0.15 ? 1 : 0)
-            if (s > top) { top = s; best = c }
-        }
-        if (best && top > 0.12) { Theme.hue = Math.max(0, best.hslHue); Theme.saturation = Math.max(0.45, Math.min(0.85, best.hslSaturation + 0.2)) }
-        else if (list.length) { Theme.hue = 0.6; Theme.saturation = 0.15 }
     }
 }

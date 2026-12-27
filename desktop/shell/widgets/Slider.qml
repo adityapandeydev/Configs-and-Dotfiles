@@ -21,7 +21,7 @@ Item {
     }
     Rectangle {
         visible: root.interactive
-        width: area.pressed ? 24 : 18; height: width; radius: width / 2; color: Theme.dark ? "#ffffff" : Theme.ink
+        width: area.pressed ? 24 : 18; height: width; radius: width / 2; color: Theme.ink
         anchors.verticalCenter: parent.verticalCenter
         x: Math.max(0, Math.min(root.width - width, root.width * root.shown - width / 2))
         Behavior on width { Slide { duration: Motion.quick } }
