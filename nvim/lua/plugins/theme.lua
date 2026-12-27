@@ -1,9 +1,18 @@
+-- My own theme: https://github.com/adityapandeydev/best-themes
+-- The other variant is "best-catppuccin-mocha-tailored".
 return {
-	{ "rose-pine/neovim", name = "rose-pine" },
-	{
-		"LazyVim/LazyVim",
-		opts = {
-			colorscheme = "rose-pine-dawn",
-		},
-	},
+  {
+    "adityapandeydev/best-themes",
+    name = "best-themes",
+    lazy = false,
+    priority = 1000,
+    -- The Neovim plugin lives in a subfolder of the repo
+    init = function(plugin)
+      vim.opt.rtp:prepend(plugin.dir .. "/neovim")
+    end,
+  },
+  {
+    "LazyVim/LazyVim",
+    opts = { colorscheme = "best-tokyo-night-tailored" },
+  },
 }
