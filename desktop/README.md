@@ -28,7 +28,6 @@ Hyprland plus our own Quickshell shell. `~/.config/hypr` points to `hypr/` here.
 | A | All controls | W | Wallpapers (arrows, Enter, up/down for colours) |
 | SHIFT+D | Clock, month and weather | X | Minimise (click the dock icon to restore) |
 | SHIFT+E | Files (look-only) | E | Dolphin |
-| SHIFT+W | Edit the desktop widgets | | |
 | C | Clipboard history | ESC | System panel (CachyOS icon) |
 
 Window, workspace and app keys are the same as before. The old theme menu (SHIFT+T) and bar toggle (SHIFT+B) are gone.
@@ -39,8 +38,6 @@ A window made fullscreen (F or SHIFT+F) hides everything, the bar too. Each scre
 
 Each bar item opens only its own control, right under it: Wi-Fi, Bluetooth, brightness, volume, microphone. The CachyOS icon and the battery open the system panel.
 In the Wi-Fi and Bluetooth panel, hold a card to connect and hold the disc to disconnect. Right-click a saved one to forget it.
-
-Widgets on the desktop live in `shell/desk/`. SHIFT+W, or a right-click on the empty desktop, lets you drag, add and remove them. The GitHub one uses the account `gh` is signed in with.
 
 `scripts/thumbs.sh` makes the small wallpaper previews once and keeps them in `~/.cache/desktop/wallpapers`.
 

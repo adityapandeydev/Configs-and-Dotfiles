@@ -14,7 +14,6 @@ Singleton {
     property alias wallpaperMinutes: data.wallpaperMinutes
     property alias weatherPlace: data.weatherPlace
     property alias pinnedApps: data.pinnedApps
-    property alias widgets: data.widgets
     readonly property string dir: Quickshell.env("DESKTOP_STATE") || (Quickshell.env("HOME") + "/.local/state/desktop")
     property bool ready: false
 
@@ -36,7 +35,6 @@ Singleton {
             property string wallpaper: ""
             property int wallpaperMinutes: 5
             property string weatherPlace: ""
-            property var widgets: ({})   // type -> place, 0 to 1
             property list<string> pinnedApps: ["org.kde.dolphin", "com.mitchellh.ghostty", "zen", "code", "discord", "steam"]
         }
     }
