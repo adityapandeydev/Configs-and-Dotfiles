@@ -36,7 +36,7 @@ Singleton {
             property string wallpaper: ""
             property int wallpaperMinutes: 5
             property string weatherPlace: ""
-            property var widgets: ({ clock: { x: 0.06, y: 0.12 }, calendar: { x: 0.06, y: 0.58 } })   // type -> place, 0 to 1
+            property var widgets: ({})   // type -> place, 0 to 1
             property list<string> pinnedApps: ["org.kde.dolphin", "com.mitchellh.ghostty", "zen", "code", "discord", "steam"]
         }
     }

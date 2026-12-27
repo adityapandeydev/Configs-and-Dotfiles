@@ -10,7 +10,6 @@ PanelWindow {
     id: win
     readonly property bool edit: Ui.open === "widgets"
     readonly property var kinds: [
-        { type: "clock", name: "Clock", icon: "clock", file: "ClockFace.qml" }, { type: "calendar", name: "Calendar", icon: "calendar", file: "CalendarFace.qml" },
         { type: "weather", name: "Weather", icon: "cloud", file: "WeatherFace.qml" }, { type: "music", name: "Music", icon: "music", file: "MusicFace.qml" },
         { type: "system", name: "System", icon: "pulse", file: "SystemFace.qml" }, { type: "github", name: "GitHub", icon: "branch", file: "GithubFace.qml" }
     ]

@@ -38,15 +38,18 @@ Item {
             }
             Label { anchors.verticalCenter: parent.verticalCenter; leftPadding: 6; width: Math.min(implicitWidth, root.width * 0.2); color: Theme.muted; font.pixelSize: 13; text: Hyprland.activeToplevel?.activated ? Hyprland.activeToplevel.title : "" }
         }
-        Press {
-            id: clock
-            anchors.centerIn: parent; width: when.width + 28; height: 30; radius: 15
-            on: Ui.open === "dashboard"; onClicked: Ui.toggle("dashboard")
-            Row {
-                id: when
-                anchors.centerIn: parent; spacing: 9
-                Label { id: hour; text: Qt.formatDateTime(Time.now, "HH:mm"); font.pixelSize: 16; font.weight: Font.Bold; font.features: { "tnum": 1 } color: clock.content }
-                Label { anchors.baseline: hour.baseline; text: Qt.formatDateTime(Time.now, "ddd d MMM"); font.pixelSize: 13; color: clock.on ? clock.content : Theme.muted }
+        Island {
+            anchors.centerIn: parent
+            Press {
+                id: clock
+                width: when.width + 26; height: 26; radius: 13
+                on: Ui.open === "dashboard"; onClicked: Ui.toggle("dashboard")
+                Row {
+                    id: when
+                    anchors.centerIn: parent; spacing: 9
+                    Label { id: hour; text: Qt.formatDateTime(Time.now, "HH:mm"); font.pixelSize: 15; font.weight: Font.Bold; font.features: { "tnum": 1 } color: clock.content }
+                    Label { anchors.baseline: hour.baseline; text: Qt.formatDateTime(Time.now, "ddd d MMM"); font.pixelSize: 13; font.weight: Font.Medium; color: clock.on ? clock.content : Theme.muted }
+                }
             }
         }
         Row {
