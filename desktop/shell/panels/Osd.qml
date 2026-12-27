@@ -11,7 +11,7 @@ Panel {
     property bool up: false
     property bool armed: false
     edge: "r"; openDep: 62; openLen: 250; restLen: 150
-    open: up && here && Ui.open !== "controls"
+    open: up && here && ["controls", "volume", "brightness", "mic"].indexOf(Ui.open) < 0
     readonly property real level: kind === "volume" ? Audio.volume : Brightness.value
     function show(k) { if (!armed) return; kind = k; up = true; hide.restart() }
     Timer { interval: 1500; running: true; onTriggered: root.armed = true }   // ignore values arriving at start

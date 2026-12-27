@@ -15,6 +15,13 @@ Item {
     clip: true
     HoverHandler { id: hover }
 
+    // Middle of the item a panel belongs to, so the panel can drop out right under it.
+    function spot(name) {
+        const p = { wifi: wifi, bluetooth: blue, brightness: sun, volume: sound, mic: mic }[name]
+        if (!p) return width - 200
+        return right.x + p.parent.parent.x + p.parent.x + p.x + p.width / 2
+    }
+
     // These two have their own item in the bar, so their tray icons are not repeated.
     readonly property var tray: SystemTray.items.values.filter(i => i.id !== "nm-applet" && i.id !== "blueman")
     readonly property var netTray: SystemTray.items.values.find(i => i.id === "nm-applet") ?? null
@@ -24,19 +31,26 @@ Item {
         Row {
             anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
             spacing: 8
-            Press {
-                width: 34; height: 26; radius: 9; rest: Ui.open === "system" ? Qt.alpha(Theme.accent, 0.4) : Theme.raised; onClicked: Ui.toggle("system")
-                Image { anchors.centerIn: parent; width: 18; height: 18; source: "file:///usr/share/icons/cachyos.svg"; sourceSize: Qt.size(48, 48) }
+            Island {
+                Pill { image: "file:///usr/share/icons/cachyos.svg"; on: Ui.open === "system"; onClicked: Ui.toggle("system") }
+                Pill { visible: Weather.ready; icon: Weather.icon; text: Weather.temperature; onClicked: Ui.toggle("dashboard") }
+                Pill { icon: "bell"; text: Notifs.history.length || ""; off: Settings.quiet; on: Ui.open === "notifications"; onClicked: Ui.toggle("notifications"); onSecondary: Settings.quiet = !Settings.quiet }
             }
-            Pill { visible: Weather.ready; icon: Weather.icon; text: Weather.temperature; onClicked: Ui.toggle("dashboard") }
-            Pill { icon: "bell"; text: Notifs.history.length || ""; off: Settings.quiet; on: Ui.open === "notifications"; onClicked: Ui.toggle("notifications"); onSecondary: Settings.quiet = !Settings.quiet }
             Label { anchors.verticalCenter: parent.verticalCenter; leftPadding: 6; width: Math.min(implicitWidth, root.width * 0.2); color: Theme.muted; font.pixelSize: 13; text: Hyprland.activeToplevel?.activated ? Hyprland.activeToplevel.title : "" }
         }
-        Pill {
-            anchors.centerIn: parent; icon: "calendar"; maxText: 220
-            text: Qt.formatDateTime(Time.now, "ddd d MMM   HH:mm"); on: Ui.open === "dashboard"; onClicked: Ui.toggle("dashboard")
+        Press {
+            id: clock
+            anchors.centerIn: parent; width: when.width + 28; height: 30; radius: 15
+            on: Ui.open === "dashboard"; onClicked: Ui.toggle("dashboard")
+            Row {
+                id: when
+                anchors.centerIn: parent; spacing: 9
+                Label { id: hour; text: Qt.formatDateTime(Time.now, "HH:mm"); font.pixelSize: 16; font.weight: Font.Bold; font.features: { "tnum": 1 } color: clock.content }
+                Label { anchors.baseline: hour.baseline; text: Qt.formatDateTime(Time.now, "ddd d MMM"); font.pixelSize: 13; color: clock.on ? clock.content : Theme.muted }
+            }
         }
         Row {
+            id: right
             anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
             spacing: 8
             Repeater {
@@ -44,7 +58,7 @@ Item {
                 Press {
                     id: item
                     required property var modelData
-                    width: 28; height: 26; radius: 9
+                    width: 28; height: 26; radius: 13
                     Image {
                         anchors.centerIn: parent; width: 16; height: 16; source: item.modelData.icon; sourceSize: Qt.size(32, 32)
                         layer.enabled: true; layer.effect: MultiEffect { saturation: -1 }   // same grey look for every app
@@ -54,28 +68,28 @@ Item {
                     TapHandler { acceptedButtons: Qt.RightButton; onTapped: if (item.modelData.hasMenu) menu.open() }
                 }
             }
-            Row {
-                spacing: 4
-                Pill { icon: "bluetooth"; text: Links.blueText; maxText: 110; off: !Links.blueOn; onClicked: Ui.toggle("controls"); onSecondary: Quickshell.execDetached(["blueman-manager"]) }
+            Island {
+                Pill { id: blue; icon: "bluetooth"; text: Links.blueText; maxText: 110; shy: !Links.blueDevice; off: !Links.blueOn; on: Ui.open === "bluetooth"; onClicked: Ui.toggle("bluetooth"); onSecondary: Quickshell.execDetached(["blueman-manager"]) }
                 Pill {
-                    id: net
-                    icon: "wifi"; text: Links.netText; maxText: 110; off: !Links.wifi && !Links.cable; onClicked: Ui.toggle("controls")
+                    id: wifi
+                    icon: "wifi"; text: Links.netText; maxText: 110; off: !Links.wifi && !Links.cable; on: Ui.open === "wifi"; onClicked: Ui.toggle("wifi")
                     onSecondary: root.netTray ? netMenu.open() : Quickshell.execDetached(["nm-connection-editor"])
-                    QsMenuAnchor { id: netMenu; menu: root.netTray?.menu ?? null; anchor.item: net; anchor.edges: Edges.Bottom; anchor.gravity: Edges.Bottom }
+                    QsMenuAnchor { id: netMenu; menu: root.netTray?.menu ?? null; anchor.item: wifi; anchor.edges: Edges.Bottom; anchor.gravity: Edges.Bottom }
                 }
             }
-            Row {
-                spacing: 4
-                Pill { visible: Brightness.available; icon: "sun"; text: Math.round(Brightness.value * 100) + "%"; onClicked: Ui.toggle("controls"); onScrolled: s => Brightness.nudge(s * 0.05) }
-                Pill { icon: Audio.muted ? "mute" : "volume"; text: Math.round(Audio.volume * 100) + "%"; off: Audio.muted; onClicked: Ui.toggle("controls"); onSecondary: Audio.toggleMute(); onScrolled: s => Audio.nudge(s * 0.05) }
-                Pill { icon: "mic"; text: Math.round(Audio.mic * 100) + "%"; off: Audio.micMuted; onClicked: Ui.toggle("controls"); onSecondary: Audio.toggleMic(); onScrolled: s => Audio.nudgeMic(s * 0.05) }
+            Island {
+                Pill { id: sun; visible: Brightness.available; shy: true; icon: "sun"; text: Math.round(Brightness.value * 100) + "%"; on: Ui.open === "brightness"; onClicked: Ui.toggle("brightness"); onScrolled: s => Brightness.nudge(s * 0.05) }
+                Pill { id: mic; shy: true; icon: "mic"; text: Math.round(Audio.mic * 100) + "%"; off: Audio.micMuted; on: Ui.open === "mic"; onClicked: Ui.toggle("mic"); onSecondary: Audio.toggleMic(); onScrolled: s => Audio.nudgeMic(s * 0.05) }
+                Pill { id: sound; icon: Audio.muted ? "mute" : "volume"; text: Math.round(Audio.volume * 100) + "%"; off: Audio.muted; on: Ui.open === "volume"; onClicked: Ui.toggle("volume"); onSecondary: Audio.toggleMute(); onScrolled: s => Audio.nudge(s * 0.05) }
             }
-            Pill {
-                readonly property real level: UPower.displayDevice?.percentage ?? 0
+            Island {
                 visible: UPower.displayDevice?.isLaptopBattery ?? false
-                icon: UPower.onBattery ? "battery" : "bolt"; text: Math.round(level * 100) + "%"
-                tone: UPower.onBattery && level < 0.15 ? Theme.danger : Theme.accent
-                onClicked: Ui.toggle("system")
+                Pill {
+                    readonly property real level: UPower.displayDevice?.percentage ?? 0
+                    icon: UPower.onBattery ? "battery" : "bolt"; text: Math.round(level * 100) + "%"
+                    tone: UPower.onBattery && level < 0.15 ? Theme.danger : Theme.accent
+                    onClicked: Ui.toggle("system")
+                }
             }
         }
     }

@@ -18,7 +18,7 @@ Singleton {
     readonly property color danger: "#e5484d"
 
     readonly property string font: "Adwaita Sans"
-    readonly property int barHeight: 36
+    readonly property int barHeight: 40
     readonly property int dockDepth: 68
     readonly property int railDepth: 16
     readonly property int radius: 16

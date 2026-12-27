@@ -17,7 +17,7 @@ PanelWindow {
     WlrLayershell.layer: full ? WlrLayer.Overlay : WlrLayer.Top
     WlrLayershell.namespace: "desktop-shell"
     readonly property bool full: Ui.full(screen)
-    readonly property bool barOut: !full || topEdge.out || ["dashboard", "controls", "system"].indexOf(panel) >= 0
+    readonly property bool barOut: !full || topEdge.out || quick.open || ["dashboard", "controls", "system"].indexOf(panel) >= 0
     property real barNow: barOut ? Theme.barHeight : 0
     Behavior on barNow { Slide { duration: win.barOut ? Motion.enter : Motion.leave; easing.bezierCurve: Motion.plain } }
     property real corner: full ? 0 : Theme.radius
@@ -52,7 +52,7 @@ PanelWindow {
         ShapePath { fillColor: "transparent"; strokeColor: Theme.line; strokeWidth: 1; PathSvg { path: win.outline } }
     }
     readonly property string outline: width > 0 && height > 0 ? Frame.build(width, height, barNow, Theme.radius * barNow / Theme.barHeight, corner, full ? 1 : 0,
-        [dashboard.shape, controls.shape, system.shape, toasts.shape, osd.shape, dock.shape, rail.shape]) : "M0 0"
+        [dashboard.shape, controls.shape, quick.shape, system.shape, toasts.shape, osd.shape, dock.shape, rail.shape]) : "M0 0"
 
     // Each edge brings back only its own panel.
     Peek { id: topEdge; active: win.full; over: bar.hovered; width: parent.width; height: active ? 3 : 0 }
@@ -65,6 +65,7 @@ PanelWindow {
     Rail { id: rail; pinned: Settings.dockPinned && !win.full; peek: leftEdge.out; at: win.height / 2; monitor: Hyprland.monitorFor(win.screen) }
     Dashboard { id: dashboard; inset: win.barNow; at: win.width / 2; open: win.panel === "dashboard" }
     Controls { id: controls; inset: win.barNow; at: win.width - Theme.radius - 28 - openLen / 2; open: win.panel === "controls" }
+    Quick { id: quick; inset: win.barNow; panel: win.panel; at: Math.min(bar.spot(mode), win.width - Theme.radius - 28 - openLen / 2) }
     Toasts { id: toasts; history: win.panel === "notifications"; screenHeight: win.height; here: win.here }
     Osd { id: osd; at: win.height * 0.56; here: win.here }
 
