@@ -3,7 +3,7 @@ import qs.common
 import qs.widgets
 import qs.services
 
-// The dock, the launcher and the wallpaper picker are one panel that changes size.
+// The dock, the launcher and the clipboard are one panel that changes size.
 Panel {
     id: root
     required property string panel
@@ -12,12 +12,12 @@ Panel {
     property alias hovered: hover.hovered
     required property real maxWidth
     edge: "b"
-    readonly property string mode: ["launcher", "clipboard", "wallpaper"].indexOf(panel) >= 0 ? panel : "dock"
+    readonly property string mode: ["launcher", "clipboard"].indexOf(panel) >= 0 ? panel : "dock"
     readonly property bool dockOut: pinned || peek
     readonly property real dockLen: Math.min(maxWidth, row.width + 32)
     open: mode !== "dock" || dockOut
-    openLen: mode === "launcher" || mode === "clipboard" ? 760 : mode === "wallpaper" ? Math.min(1000, maxWidth) : dockLen
-    openDep: mode === "launcher" || mode === "clipboard" ? 440 : mode === "wallpaper" ? 232 : Theme.dockDepth
+    openLen: mode === "launcher" || mode === "clipboard" ? 760 : dockLen
+    openDep: mode === "launcher" || mode === "clipboard" ? 440 : Theme.dockDepth
     restLen: dockLen
     contentW: openLen; contentH: openDep
 
@@ -63,5 +63,4 @@ Panel {
     }
     Loader { active: root.mode === "launcher" || opacity > 0; opacity: root.mode === "launcher" ? 1 : 0; anchors.fill: parent; sourceComponent: Launcher {} Behavior on opacity { NumberAnimation { duration: Motion.quick } } }
     Loader { active: root.mode === "clipboard" || opacity > 0; opacity: root.mode === "clipboard" ? 1 : 0; anchors.fill: parent; sourceComponent: Clipboard {} Behavior on opacity { NumberAnimation { duration: Motion.quick } } }
-    Loader { active: root.mode === "wallpaper" || opacity > 0; opacity: root.mode === "wallpaper" ? 1 : 0; anchors.fill: parent; sourceComponent: WallpaperPicker {} Behavior on opacity { NumberAnimation { duration: Motion.quick } } }
 }
