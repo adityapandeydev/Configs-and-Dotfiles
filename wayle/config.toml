@@ -29,16 +29,16 @@ right = [
 ]
 
 [styling.palette]
-bg = "#1a1b26"
-surface = "#24283b"
-elevated = "#292e42"
-fg = "#a9b1d6"
-fg-muted = "#565f89"
-primary = "#7aa2f7"
-red = "#f7768e"
-yellow = "#e0af68"
-green = "#9ece6a"
-blue = "#7aa2f7"
+bg = "#191724"
+surface = "#1f1d2e"
+elevated = "#26233a"
+fg = "#e0def4"
+fg-muted = "#908caa"
+primary = "#9ccfd8"
+red = "#eb6f92"
+yellow = "#f6c177"
+green = "#31748f"
+blue = "#9ccfd8"
 
 [modules.battery]
 border-color = "red"
