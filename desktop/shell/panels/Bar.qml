@@ -36,7 +36,7 @@ Item {
                 Pill { visible: Weather.ready; icon: Weather.icon; text: Weather.temperature; onClicked: Ui.toggle("dashboard") }
                 Pill { icon: "bell"; text: Notifs.history.length || ""; off: Settings.quiet; on: Ui.open === "notifications"; onClicked: Ui.toggle("notifications"); onSecondary: Settings.quiet = !Settings.quiet }
             }
-            Label { anchors.verticalCenter: parent.verticalCenter; leftPadding: 6; width: Math.min(implicitWidth, root.width * 0.2); color: Theme.muted; font.pixelSize: 13; text: Hyprland.activeToplevel?.activated ? Hyprland.activeToplevel.title : "" }
+            Label { anchors.verticalCenter: parent.verticalCenter; leftPadding: 6; width: Math.min(implicitWidth, root.width * 0.2); color: Theme.muted; font.pixelSize: 13; readonly property var front: Hyprland.activeToplevel; text: front?.activated && front.workspace?.id === Hyprland.focusedWorkspace?.id ? front.title : "" }
         }
         Island {
             anchors.centerIn: parent

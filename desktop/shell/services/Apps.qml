@@ -81,6 +81,8 @@ Singleton {
         const t = handle(w)
         if (t && t.workspace && t.workspace.name === shelf && Hyprland.focusedWorkspace)
             dispatch(`hl.dsp.window.move({ workspace = "${Hyprland.focusedWorkspace.id}", window = "address:0x${t.address}" })`)
+        else if (t && t.workspace && t.workspace.id > 0 && t.workspace.id !== Hyprland.focusedWorkspace?.id)
+            return Ui.spin(t.workspace.id, `hl.dsp.focus({ window = "address:0x${t.address}" })`)
         w.activate()
     }
 }

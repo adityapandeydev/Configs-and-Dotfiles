@@ -106,14 +106,23 @@ hl.bind(mod .. " + mouse:272",   hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mod .. " + mouse:273",   hl.dsp.window.resize(), { mouse = true })
 
 ---------------- keys: workspaces
-for i = 1, 10 do
-    hl.bind(mod .. " + " .. i % 10,         hl.dsp.focus({ workspace = i }))
-    hl.bind(mod .. " + SHIFT + " .. i % 10, hl.dsp.window.move({ workspace = i }))
+-- The shell turns a globe and switches behind it. Without the shell, switch directly.
+local function globe(call, plain)
+    return function()
+        local up = #hl.get_layers({ namespace = "desktop-shell" }) > 0
+        hl.dispatch(up and hl.dsp.event("globe " .. call) or plain)
+    end
 end
-if not testing then hl.bind("ALT + TAB", hl.dsp.focus({ workspace = "previous" })) end
+for i = 1, 10 do
+    hl.bind(mod .. " + " .. i % 10,         globe("go " .. i, hl.dsp.focus({ workspace = i })))
+    hl.bind(mod .. " + SHIFT + " .. i % 10, globe("take " .. i, hl.dsp.window.move({ workspace = i })))
+end
+if not testing then hl.bind("ALT + TAB", globe("go previous", hl.dsp.focus({ workspace = "previous" }))) end
 hl.bind(mod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
-hl.gesture({ fingers = 3, direction = "vertical", action = "workspace" })
+for way, to in pairs({ up = "next", left = "next", down = "back", right = "back" }) do
+    hl.gesture({ fingers = 3, direction = way, action = globe("go " .. to, hl.dsp.focus({ workspace = to == "next" and "r+1" or "r-1" })) })
+end
 
 ---------------- keys: hardware
 local held = { locked = true, repeating = true }

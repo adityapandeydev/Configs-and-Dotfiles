@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell.Hyprland
 import qs.common
 
-// Workspaces, on the left edge because they slide up and down.
+// Workspaces, on the left edge.
 Panel {
     id: root
     required property var monitor
@@ -36,7 +36,7 @@ Panel {
                     Behavior on height { Slide {} }
                     Behavior on color { ColorAnimation { duration: Motion.quick } }
                 }
-                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Hyprland.dispatch(`hl.dsp.focus({ workspace = ${dot.ws} })`) }
+                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: if (!dot.on) Ui.spin(dot.ws, "") }
             }
         }
     }

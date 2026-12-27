@@ -15,4 +15,14 @@ Singleton {
         open = open === name ? "" : name
     }
     function close() { open = "" }
+
+    // Go to a workspace by turning the globe. "how" is the Hyprland command, when it is not a plain switch.
+    signal spin(var ws, string how)
+    Connections {
+        target: Hyprland
+        function onRawEvent(e) {
+            const m = e.name === "custom" ? e.data.match(/^globe (go|take) (\w+)$/) : null
+            if (m) spin(m[2], m[1] === "take" ? `hl.dsp.window.move({ workspace = ${Number(m[2])} })` : "")
+        }
+    }
 }

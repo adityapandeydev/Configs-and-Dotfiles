@@ -52,7 +52,7 @@ Item {
                         }
                     }
                 }
-                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { Ui.close(); Hyprland.dispatch(`hl.dsp.focus({ workspace = ${cell.ws} })`) } }
+                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { if (cell.current) Ui.close(); else Ui.spin(cell.ws, "") } }
             }
         }
     }
