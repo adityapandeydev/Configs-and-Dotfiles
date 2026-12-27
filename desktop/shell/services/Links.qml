@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Networking
 import Quickshell.Bluetooth
 import qs.common
@@ -26,6 +27,16 @@ Singleton {
         password ? n.connectWithPsk(password) : n.connect()
     }
     function leave() { wifi?.disconnect() }
+    function lockName(n) { return n ? WifiSecurityType.toString(n.security) : "" }
+    property string address: ""
+    property string band: ""
+    readonly property string asked: Ui.open === "wifi" && wifi ? wifi.name : ""
+    onAskedChanged: { address = ""; band = ""; if (asked !== "") facts.running = true }
+    Process {
+        id: facts
+        command: ["sh", "-c", 'ip -4 -o addr show dev "$1" scope global | awk \'{sub("/.*","",$4); print $4; exit}\'; nmcli -t -f ACTIVE,FREQ device wifi list --rescan no | sed -n "s/^yes://p" | head -1', "_", root.wifiCard?.name ?? ""]
+        stdout: StdioCollector { onStreamFinished: { const l = text.split("\n"); root.address = l[0] ?? ""; const f = parseInt(l[1]); root.band = f ? (f / 1000).toFixed(1) + " GHz" : "" } }
+    }
     Connections {
         target: root.joining
         function onConnectionFailed(reason) { root.failed = root.joining.name; root.joining = null }

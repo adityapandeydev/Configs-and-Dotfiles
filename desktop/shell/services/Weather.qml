@@ -38,10 +38,12 @@ Singleton {
     }
     function forecast() {
         const asked = place
-        get(`https://api.open-meteo.com/v1/forecast?latitude=${spot.latitude}&longitude=${spot.longitude}&current=temperature_2m,weather_code,is_day,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=auto`, d => {
+        get(`https://api.open-meteo.com/v1/forecast?latitude=${spot.latitude}&longitude=${spot.longitude}&current=temperature_2m,weather_code,is_day,relative_humidity_2m,apparent_temperature&hourly=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,wind_speed_10m_max,uv_index_max&forecast_days=7&timezone=auto`, d => {
             if (asked !== root.place) return
             root.now = d.current
-            root.days = d.daily.time.map((t, i) => ({ date: t, code: d.daily.weather_code[i], high: Math.round(d.daily.temperature_2m_max[i]), low: Math.round(d.daily.temperature_2m_min[i]) }))
+            root.days = d.daily.time.map((t, i) => ({ date: t, code: d.daily.weather_code[i], high: Math.round(d.daily.temperature_2m_max[i]), low: Math.round(d.daily.temperature_2m_min[i]),
+                rise: d.daily.sunrise[i], set: d.daily.sunset[i], rain: d.daily.precipitation_probability_max[i] ?? 0, wind: d.daily.wind_speed_10m_max[i] ?? 0, uv: d.daily.uv_index_max[i] ?? 0,
+                hours: d.hourly.time.map((h, j) => ({ h: h, temp: Math.round(d.hourly.temperature_2m[j]), code: d.hourly.weather_code[j], light: d.hourly.is_day[j] })).filter(x => x.h.startsWith(t)) }))
         })
     }
     function iconFor(c, day) {

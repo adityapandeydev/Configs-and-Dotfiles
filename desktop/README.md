@@ -25,8 +25,8 @@ Hyprland plus our own Quickshell shell. `~/.config/hypr` points to `hypr/` here.
 |---|---|---|---|
 | R | Launcher and calculator | D | Hide or show the dock and workspaces |
 | O | Overview | N | Notifications |
-| A | Controls | W | Wallpapers |
-| SHIFT+D | Dashboard | X | Minimise (click the dock icon to restore) |
+| A | All controls | W | Wallpapers (arrows, Enter, up/down for colours) |
+| SHIFT+D | Clock, month and weather | X | Minimise (click the dock icon to restore) |
 | SHIFT+E | Files (look-only) | E | Dolphin |
 | C | Clipboard history | ESC | System panel (CachyOS icon) |
 
@@ -35,6 +35,11 @@ Any key or script can run the same actions, for example:
 `qs -p ~/Aditya/Configs-and-Dotfiles/desktop/shell ipc call -- dock toggle`
 
 A window made fullscreen (F or SHIFT+F) hides everything, the bar too. Each screen edge brings back only its own panel: top the bar, left the workspaces, bottom the dock.
+
+Each bar item opens only its own control, right under it: Wi-Fi, Bluetooth, brightness, volume, microphone. The CachyOS icon and the battery open the system panel.
+In the Wi-Fi and Bluetooth panel, hold a card to connect and hold the disc to disconnect. Right-click a saved one to forget it.
+
+`scripts/thumbs.sh` makes the small wallpaper previews once and keeps them in `~/.cache/desktop/wallpapers`.
 
 Weather comes from open-meteo.com. Change the place with `ipc call -- weather place <name>`.
 
