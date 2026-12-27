@@ -1,0 +1,276 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  STORY    complexity ■■■□□
+#
+#  The prompt reads as a sentence, and grows only as long as the story needs:
+#
+#      ┏╸in    ~/Documents/Configs                  at home this is
+#      ┣╸on    main ↑1 ●2 ○3 ◌1 +11 −5              just the first
+#      ┣╸with  24.11  3.10                          and last rows
+#      ┣╸took  1m23s
+#      ┣╸but   NOTFOUND
+#      ┗━▶
+#
+#  Rows appear for: admin/SSH (as), git (on), git mid-operation (amid), stack
+#  (with), slow commands (took), background jobs (while), low battery (though),
+#  failures (but).
+#
+#  Git: ● staged  ○ modified  ◌ untracked  ✕ deleted  ◆ conflict  ≡ stash
+#
+#  Try it in this window only:
+#    $env:STARSHIP_CONFIG = "$HOME\Documents\Configs\Prompt-Configs\starship_story.toml"
+#
+#  Recolour it: every colour lives in the [palettes] block. Copy, rename, change.
+# ─────────────────────────────────────────────────────────────────────────────
+
+palette = 'story'
+add_newline = true
+command_timeout = 1000
+
+format = """
+[┏╸](trunk)[in    ](word)$directory$time\
+$username\
+(\n[┣╸](trunk)[on    ](word)$git_branch$git_commit$git_status$git_metrics)\
+$git_state\
+(\n[┣╸](trunk)[with  ](word)\
+$package\
+$c\
+$cmake\
+$rust\
+$golang\
+$zig\
+$nodejs\
+$bun\
+$deno\
+$python\
+$java\
+$kotlin\
+$gradle\
+$dotnet\
+$php\
+$ruby\
+$lua\
+$dart\
+$haskell\
+$elixir\
+$erlang\
+$gleam\
+$docker_context\
+$kubernetes\
+$aws)\
+$cmd_duration\
+$jobs\
+$battery\
+$status\
+$line_break\
+[┗━](trunk)$character"""
+
+continuation_prompt = '[ ┃  ](trunk)'
+
+[palettes.story]
+trunk = "#6e6a86"
+word = "#908caa"
+bright = "#f2eefc"
+text = "#cfcbe6"
+faint = "#827e9e"
+teal = "#9ccfd8"
+green = "#95d6b0"
+blue = "#7fb4d8"
+violet = "#c4a7e7"
+amber = "#f6c177"
+orange = "#f0a37e"
+red = "#eb6f92"
+
+[directory]
+truncation_length = 5
+truncate_to_repo = false
+truncation_symbol = '…/'
+use_os_path_sep = false
+read_only = ' '
+read_only_style = 'red'
+style = 'teal'
+before_repo_root_style = 'faint'
+repo_root_style = 'bold bright'
+format = '[$path](bold bright)[$read_only]($read_only_style)'
+repo_root_format = '[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style)'
+
+[time]
+disabled = false
+time_format = '%H:%M'
+format = ' [at](word) [$time](text)'
+
+[username]
+style_user = 'bold amber'
+style_root = 'bold red'
+format = "\n[┣╸](trunk)[as    ](word)[$user]($style)"
+
+[git_branch]
+only_attached = true
+truncation_length = 40
+truncation_symbol = '…'
+format = '[$branch](bold violet)'
+
+[git_commit]
+tag_disabled = false
+tag_symbol = ' '
+format = '[@$hash$tag](bold violet)'
+
+[git_state]
+format = "\n[┣╸](trunk)[amid  ](word)[$state( $progress_current/$progress_total)](bold amber)"
+rebase = 'a rebase'
+merge = 'a merge'
+revert = 'a revert'
+cherry_pick = 'a cherry-pick'
+bisect = 'a bisect'
+
+[git_status]
+format = '$ahead_behind$conflicted$staged$renamed$modified$deleted$untracked$stashed'
+conflicted = ' [◆$count](bold red)'
+staged = ' [●$count](green)'
+renamed = ' [»$count](green)'
+modified = ' [○$count](amber)'
+deleted = ' [✕$count](red)'
+untracked = ' [◌$count](text)'
+stashed = ' [≡$count](faint)'
+ahead = ' [↑$count](teal)'
+behind = ' [↓$count](teal)'
+diverged = ' [↑$ahead_count↓$behind_count](bold amber)'
+
+[git_metrics]
+disabled = false
+format = '([ +$added](faint))([ −$deleted](faint))'
+
+[package]
+symbol = ' '
+format = '[$symbol](amber)[$version](text)  '
+
+[docker_context]
+symbol = ' '
+format = '[$symbol](blue)[$context](text)  '
+
+[kubernetes]
+disabled = false
+detect_files = ['kustomization.yaml', 'Chart.yaml', 'skaffold.yaml', 'k8s.yaml']
+symbol = '󱃾 '
+format = '[$symbol](blue)[$context( $namespace)](text)  '
+
+[aws]
+symbol = ' '
+format = '[$symbol](orange)[$profile( $region)](text)  '
+
+[cmd_duration]
+min_time = 1500
+format = "\n[┣╸](trunk)[took  ](word)[$duration](amber)"
+
+[jobs]
+symbol = ''
+number_threshold = 1
+format = "\n[┣╸](trunk)[while ](word)[$number running in background](teal)"
+
+[battery]
+format = "(\n[┣╸](trunk)[though](word) [battery is at $percentage]($style))"
+
+[[battery.display]]
+threshold = 20
+style = 'bold red'
+
+[status]
+disabled = false
+symbol = ''
+not_executable_symbol = ''
+not_found_symbol = ''
+sigint_symbol = ''
+signal_symbol = ''
+format = "\n[┣╸](trunk)[but   ](word)[$common_meaning$signal_name$maybe_int](bold red)"
+
+[character]
+success_symbol = '[▶](teal)'
+error_symbol = '[▶](red)'
+vimcmd_symbol = '[◀](violet)'
+
+# ── toolchains (each shows up inside its own kind of project) ─────────────────
+
+[c]
+version_format = '$major.$minor'
+format = '[ ](blue)[$version](text)  '
+
+[cmake]
+version_format = '$major.$minor'
+format = '[ ](blue)[$version](text)  '
+
+[rust]
+version_format = '$major.$minor'
+format = '[ ](orange)[$version](text)  '
+
+[golang]
+version_format = '$major.$minor'
+format = '[ ](teal)[$version](text)  '
+
+[zig]
+version_format = '$major.$minor'
+format = '[ ](orange)[$version](text)  '
+
+[nodejs]
+version_format = '$major.$minor'
+format = '[ ](green)[$version](text)  '
+
+[bun]
+version_format = '$major.$minor'
+format = '[ ](text)[$version](text)  '
+
+[deno]
+version_format = '$major.$minor'
+format = '[ ](text)[$version](text)  '
+
+[python]
+version_format = '$major.$minor'
+format = '[ ](blue)[$version](text)([ $virtualenv](faint))  '
+
+[java]
+version_format = '$major'
+format = '[ ](red)[$version](text)  '
+
+[kotlin]
+version_format = '$major.$minor'
+format = '[ ](violet)[$version](text)  '
+
+[gradle]
+version_format = '$major.$minor'
+format = '[ ](teal)[$version](text)  '
+
+[dotnet]
+version_format = '$major.$minor'
+format = '[ ](violet)[$version](text)  '
+
+[php]
+version_format = '$major.$minor'
+format = '[ ](violet)[$version](text)  '
+
+[ruby]
+version_format = '$major.$minor'
+format = '[ ](red)[$version](text)  '
+
+[lua]
+version_format = '$major.$minor'
+format = '[ ](blue)[$version](text)  '
+
+[dart]
+version_format = '$major.$minor'
+format = '[ ](teal)[$version](text)  '
+
+[haskell]
+version_format = '$major.$minor'
+format = '[ ](violet)[$version](text)  '
+
+[elixir]
+version_format = '$major.$minor'
+format = '[ ](violet)[$version](text)  '
+
+[erlang]
+version_format = '$major'
+format = '[ ](red)[$version](text)  '
+
+[gleam]
+version_format = '$major.$minor'
+format = '[ ](violet)[$version](text)  '

@@ -1,0 +1,380 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  HORIZON
+#
+#  One line of light across the terminal. No boxes, no pills, no powerline.
+#  It glows at the edges, fades to a hairline in the middle, and everything you
+#  need floats on it: where you are on the left, the machine on the right.
+#
+#    ━━━━━╾── …/Configs/nvim  main ●2 ○3 ◌1 ↑1 ─────────────── 22.4 19:42 ──╼━━
+#    ❯
+#
+#  THE LINE IS THE STATUS    aurora (teal → violet) = last command worked
+#                            ember  (red → amber)   = it failed, reason follows
+#
+#  FILES ARE MOON PHASES     ◌ untracked    ○ modified    ● staged
+#  (fuller = closer to       ✕ deleted      » renamed     ◆ conflict
+#   being committed)         ≡ stashed      ↑ ahead       ↓ behind
+#
+#  SILENCE MEANS NORMAL      Exit codes, slow commands, jobs, high memory, admin
+#                            and SSH only show up when they matter.
+#
+#  TRY IT (this window only, changes nothing on disk):
+#    $env:STARSHIP_CONFIG = "$HOME\Documents\Configs\Prompt-Configs\starship_horizon.toml"
+#
+#  OPTIONAL: collapse old prompts to just "19:42 ❯", leaving one horizon on
+#  screen. In the PowerShell profile, move the `starship init` line below the
+#  Set-PSReadLineOption lines (Starship checks for ListView at init), then add:
+#    function Invoke-Starship-TransientFunction { &starship prompt --profile transient | Select-Object -Last 1 }
+#    Enable-TransientPrompt
+# ─────────────────────────────────────────────────────────────────────────────
+
+palette = 'horizon'
+add_newline = true
+command_timeout = 1000
+
+# PowerShell never asks Starship for `right_format`, so $fill makes the right side.
+format = """
+$status\
+$directory\
+$git_branch\
+$git_commit\
+$git_state\
+$git_status\
+$git_metrics\
+[ ](faint)\
+$fill\
+$package\
+$c\
+$cmake\
+$rust\
+$golang\
+$zig\
+$nodejs\
+$bun\
+$deno\
+$python\
+$conda\
+$java\
+$kotlin\
+$gradle\
+$dotnet\
+$php\
+$ruby\
+$lua\
+$dart\
+$haskell\
+$elixir\
+$erlang\
+$gleam\
+$nix_shell\
+$docker_context\
+$jobs\
+$memory_usage\
+$cmd_duration\
+$battery\
+[ ](line)\
+$time\
+[─](line)[─](a7)[╼](a6)[━](a5)[━](violet)\
+$line_break\
+$username\
+$hostname\
+$character"""
+
+continuation_prompt = '[┊ ](line)'
+
+[profiles]
+transient = '$time$character'
+
+[palettes.horizon]
+# text
+bright = "#e6e9f5"
+mist = "#a9b1d6"
+faint = "#727aa3"
+line = "#454a6b"
+# meaning
+teal = "#27c6d5"
+jade = "#85d0b7"
+violet = "#bb9af7"
+amber = "#ffb07a"
+rose = "#f07a8c"
+# aurora: the glow when all is well
+a1 = "#27c6d5"
+a2 = "#45b8e4"
+a3 = "#62a9f2"
+a4 = "#7f9ff8"
+a5 = "#9a93ee"
+a6 = "#7c78bd"
+a7 = "#595c8b"
+# ember: the glow after a failure
+e1 = "#ff5c72"
+e2 = "#ff7468"
+e3 = "#ff8c62"
+e4 = "#f39a66"
+e5 = "#c98060"
+e6 = "#96685f"
+e7 = "#66545f"
+
+# ── the line ─────────────────────────────────────────────────────────────────
+
+[status]
+disabled = false
+format = '$symbol([$common_meaning$signal_name$maybe_int ](bold rose))'
+success_symbol = '[━](a1)[━](a2)[━](a3)[━](a4)[━](a5)[╾](a6)[─](a7)[─](line) '
+symbol = '[━](e1)[━](e2)[━](e3)[━](e4)[━](e5)[╾](e6)[─](e7)[─](line) '
+not_executable_symbol = '[━](e1)[━](e2)[━](e3)[━](e4)[━](e5)[╾](e6)[─](e7)[─](line) '
+not_found_symbol = '[━](e1)[━](e2)[━](e3)[━](e4)[━](e5)[╾](e6)[─](e7)[─](line) '
+sigint_symbol = '[━](e1)[━](e2)[━](e3)[━](e4)[━](e5)[╾](e6)[─](e7)[─](line) '
+signal_symbol = '[━](e1)[━](e2)[━](e3)[━](e4)[━](e5)[╾](e6)[─](e7)[─](line) '
+
+[fill]
+symbol = '─'
+style = 'line'
+
+[time]
+disabled = false
+time_format = '%H:%M'
+format = '[$time](mist) '
+
+# ── where you are ────────────────────────────────────────────────────────────
+
+# Inside a repo: the way there whispers, the repo name is bold, the rest is lit.
+[directory]
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = '…/'
+use_os_path_sep = false
+read_only = ' ro'
+read_only_style = 'rose'
+style = 'mist'
+before_repo_root_style = 'faint'
+repo_root_style = 'bold bright'
+format = '[$path](bright)[$read_only]($read_only_style)'
+repo_root_format = '[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style)'
+
+# ── git ──────────────────────────────────────────────────────────────────────
+
+[git_branch]
+only_attached = true
+truncation_length = 32
+truncation_symbol = '…'
+format = '  [$branch](violet)'
+
+[git_commit]
+tag_disabled = false
+tag_symbol = ' '
+format = '  [@$hash$tag](violet)'
+
+[git_state]
+format = '  [$state( $progress_current/$progress_total)](bold amber)'
+rebase = 'rebasing'
+merge = 'merging'
+revert = 'reverting'
+cherry_pick = 'picking'
+bisect = 'bisecting'
+
+[git_status]
+format = '$conflicted$staged$renamed$modified$deleted$untracked$stashed$ahead_behind'
+conflicted = ' [◆$count](bold rose)'
+staged = ' [●$count](jade)'
+renamed = ' [»$count](jade)'
+modified = ' [○$count](amber)'
+deleted = ' [✕$count](rose)'
+untracked = ' [◌$count](mist)'
+stashed = ' [≡$count](faint)'
+ahead = ' [↑$count](teal)'
+behind = ' [↓$count](teal)'
+diverged = ' [↑$ahead_count↓$behind_count](bold amber)'
+
+[git_metrics]
+disabled = false
+format = '([ +$added](faint))([ −$deleted](faint))'
+
+# ── the machine ──────────────────────────────────────────────────────────────
+
+[cmd_duration]
+min_time = 1000
+format = ' [$duration](amber)'
+
+[jobs]
+symbol = '&'
+number_threshold = 1
+format = ' [$symbol$number](teal)'
+
+[memory_usage]
+disabled = false
+threshold = 85
+format = ' [ram $ram_pct](rose)'
+
+# One rising bar instead of a number. Green while charging, hidden when full.
+[battery]
+format = '( [$symbol]($style))'
+full_symbol = ''
+charging_symbol = '[▅](jade)'
+unknown_symbol = ''
+empty_symbol = '[▁](bold rose)'
+
+[[battery.display]]
+threshold = 15
+style = 'bold rose'
+discharging_symbol = '▁'
+
+[[battery.display]]
+threshold = 30
+style = 'amber'
+discharging_symbol = '▂'
+
+[[battery.display]]
+threshold = 60
+style = 'faint'
+discharging_symbol = '▄'
+
+[[battery.display]]
+threshold = 100
+style = 'faint'
+discharging_symbol = '▆'
+
+# ── the prompt itself ────────────────────────────────────────────────────────
+
+# Your name shows only as admin or over SSH. Set show_always = true to pin it.
+[username]
+show_always = false
+style_user = 'mist'
+style_root = 'bold rose'
+format = '[$user]($style) '
+
+[hostname]
+ssh_only = true
+format = '[@$hostname](faint) '
+
+[character]
+success_symbol = '[❯](bold teal)'
+error_symbol = '[❯](bold e1)'
+vimcmd_symbol = '[❮](bold violet)'
+vimcmd_visual_symbol = '[❮](bold amber)'
+vimcmd_replace_symbol = '[❮](bold rose)'
+vimcmd_replace_one_symbol = '[❮](bold rose)'
+
+# ── toolchains: small icon, short version ────────────────────────────────────
+
+[package]
+symbol = "\uF487 "
+format = ' [$symbol](faint)[$version](mist)'
+
+[c]
+symbol = "\uE61E "
+version_format = '$major.$minor'
+format = ' [$symbol](a3)[$version](mist)'
+
+[cmake]
+symbol = "\uE794 "
+version_format = '$major.$minor'
+format = ' [$symbol](a3)[$version](mist)'
+
+[rust]
+symbol = "\uE7A8 "
+version_format = '$major.$minor'
+format = ' [$symbol](amber)[$version](mist)'
+
+[golang]
+symbol = "\uE627 "
+version_format = '$major.$minor'
+format = ' [$symbol](teal)[$version](mist)'
+
+[zig]
+symbol = "\uE6A9 "
+version_format = '$major.$minor'
+format = ' [$symbol](amber)[$version](mist)'
+
+[nodejs]
+symbol = "\uE718 "
+version_format = '$major.$minor'
+format = ' [$symbol](jade)[$version](mist)'
+
+[bun]
+symbol = "\uE76F "
+version_format = '$major.$minor'
+format = ' [$symbol](mist)[$version](mist)'
+
+[deno]
+symbol = "\uE7C0 "
+version_format = '$major.$minor'
+format = ' [$symbol](mist)[$version](mist)'
+
+[python]
+symbol = "\uE73C "
+version_format = '$major.$minor'
+format = ' [$symbol](a3)[$version](mist)([ $virtualenv](faint))'
+
+[conda]
+symbol = "\uE73C "
+format = ' [$symbol](jade)[$environment](mist)'
+
+[java]
+symbol = "\uE738 "
+version_format = '$major'
+format = ' [$symbol](rose)[$version](mist)'
+
+[kotlin]
+symbol = "\uE634 "
+version_format = '$major.$minor'
+format = ' [$symbol](violet)[$version](mist)'
+
+[gradle]
+symbol = "\uE660 "
+version_format = '$major.$minor'
+format = ' [$symbol](teal)[$version](mist)'
+
+[dotnet]
+symbol = "\uE77F "
+version_format = '$major.$minor'
+format = ' [$symbol](violet)[$version](mist)'
+
+[php]
+symbol = "\uE73D "
+version_format = '$major.$minor'
+format = ' [$symbol](violet)[$version](mist)'
+
+[ruby]
+symbol = "\uE739 "
+version_format = '$major.$minor'
+format = ' [$symbol](rose)[$version](mist)'
+
+[lua]
+symbol = "\uE620 "
+version_format = '$major.$minor'
+format = ' [$symbol](a3)[$version](mist)'
+
+[dart]
+symbol = "\uE798 "
+version_format = '$major.$minor'
+format = ' [$symbol](teal)[$version](mist)'
+
+[haskell]
+symbol = "\uE777 "
+version_format = '$major.$minor'
+format = ' [$symbol](violet)[$version](mist)'
+
+[elixir]
+symbol = "\uE62D "
+version_format = '$major.$minor'
+format = ' [$symbol](violet)[$version](mist)'
+
+[erlang]
+symbol = "\uE7B1 "
+version_format = '$major'
+format = ' [$symbol](rose)[$version](mist)'
+
+[gleam]
+symbol = "\uF005 "
+version_format = '$major.$minor'
+format = ' [$symbol](violet)[$version](mist)'
+
+[nix_shell]
+symbol = "\uF313 "
+format = ' [$symbol](a3)[$state( $name)](mist)'
+
+[docker_context]
+symbol = "\uF308 "
+format = ' [$symbol](a2)[$context](mist)'

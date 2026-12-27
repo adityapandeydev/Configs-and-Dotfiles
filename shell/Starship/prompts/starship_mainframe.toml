@@ -1,0 +1,309 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  MAINFRAME    complexity ■■■■□
+#
+#  A closed, square, double-lined box that always reaches the right edge, like a
+#  70s terminal with an amber tube. Every fact is a plate riveted to a rail.
+#
+#      ╔═╡ Configs/nvim ╞═╡ main ↑1 ●2 ○3 ╞═══════════════════╡ 19:42:10 ╞═╗
+#      ╠═╡ v24.11.1 ╞═╡ v3.10 ╞════════════╡ 1m23s ╞═╡ RAM 66% ╞═╡ READY ╞═╣
+#      ╚══╡ ▶
+#
+#  Top rail: where you are and when. Bottom rail: the stack and the machine.
+#  READY turns into a red FAULT plate with the reason when a command fails.
+#  Node, Python, Go and Rust show in every folder; the rest inside their own projects.
+#  Best at 110 columns or wider.
+#
+#  Git: ● staged  ○ modified  ◌ untracked  ✕ deleted  ◆ conflict  ≡ stash
+#
+#  Try it in this window only:
+#    $env:STARSHIP_CONFIG = "$HOME\Documents\Configs\Prompt-Configs\starship_mainframe.toml"
+#
+#  Recolour it: every colour lives in the [palettes] block. Copy, rename, change.
+# ─────────────────────────────────────────────────────────────────────────────
+
+palette = 'phosphor'
+add_newline = true
+command_timeout = 1000
+
+format = """
+[╔═](frame)\
+$username\
+$directory\
+([╡ ](frame)$git_branch$git_commit$git_status$git_metrics[ ╞═](frame))\
+$git_state\
+$fill\
+$time\
+[╗](frame)
+[╠═](frame)\
+$package\
+${custom.node}\
+$python\
+${custom.go}\
+${custom.rust}\
+$c\
+$cmake\
+$zig\
+$bun\
+$deno\
+$java\
+$kotlin\
+$gradle\
+$dotnet\
+$php\
+$ruby\
+$lua\
+$dart\
+$haskell\
+$elixir\
+$erlang\
+$gleam\
+$docker_context\
+$kubernetes\
+$aws\
+$fill\
+$jobs\
+$cmd_duration\
+$memory_usage\
+$battery\
+$status\
+[╣](frame)
+[╚══╡ ](frame)$character"""
+
+continuation_prompt = '[   ┆ ](frame)'
+
+[palettes.phosphor]
+frame = "#8a6232"
+glow = "#ffc46b"
+text = "#e8b872"
+faint = "#a88350"
+teal = "#8ed1c0"
+green = "#b5d66b"
+blue = "#8fb8d9"
+violet = "#d0a6d8"
+orange = "#ff9447"
+red = "#ff5a45"
+ink = "#1c1208"
+
+[fill]
+symbol = '═'
+style = 'frame'
+
+[username]
+style_user = 'bold orange'
+style_root = 'bold red'
+format = '[╡ ](frame)[$user]($style)[ ╞═](frame)'
+
+[directory]
+truncation_length = 4
+truncate_to_repo = false
+truncation_symbol = '…/'
+use_os_path_sep = false
+read_only = ' '
+read_only_style = 'red'
+style = 'text'
+before_repo_root_style = 'faint'
+repo_root_style = 'bold glow'
+format = '[╡ ](frame)[ ](faint)[$path](bold glow)[$read_only]($read_only_style)[ ╞═](frame)'
+repo_root_format = '[╡ ](frame)[ ](faint)[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style)[ ╞═](frame)'
+
+[git_branch]
+only_attached = true
+truncation_length = 28
+truncation_symbol = '…'
+symbol = ' '
+format = '[$symbol](faint)[$branch](bold glow)'
+
+[git_commit]
+format = '[@$hash](bold glow)'
+
+[git_state]
+format = '[╡ ](frame)[$state( $progress_current/$progress_total)](bold orange)[ ╞═](frame)'
+rebase = 'REBASING'
+merge = 'MERGING'
+revert = 'REVERTING'
+cherry_pick = 'PICKING'
+bisect = 'BISECTING'
+
+[git_status]
+format = '$ahead_behind$conflicted$staged$renamed$modified$deleted$untracked$stashed'
+conflicted = ' [◆$count](bold red)'
+staged = ' [●$count](green)'
+renamed = ' [»$count](green)'
+modified = ' [○$count](orange)'
+deleted = ' [✕$count](red)'
+untracked = ' [◌$count](text)'
+stashed = ' [≡$count](faint)'
+ahead = ' [↑$count](teal)'
+behind = ' [↓$count](teal)'
+diverged = ' [↑$ahead_count↓$behind_count](bold orange)'
+
+[git_metrics]
+disabled = false
+format = '([ +$added](faint))([ −$deleted](faint))'
+
+[time]
+disabled = false
+time_format = '%H:%M:%S'
+format = '[╡ ](frame)[$time](text)[ ╞═](frame)'
+
+# Always on. These run node and go directly, so they respect fnm. Delete a block
+# and its name in `format` to drop it.
+[custom.node]
+description = 'Node version, in every folder'
+when = true
+shell = ['node', '--version']
+command = ''
+format = '[╡ ](frame)[ ](green)[$output](text)[ ╞═](frame)'
+
+[custom.go]
+description = 'Go version, in every folder'
+when = true
+shell = ['go', 'env', 'GOVERSION']
+command = ''
+format = '[╡ ](frame)[ ](teal)[$output](text)[ ╞═](frame)'
+
+# rustc prints a long line, so cmd keeps just the version number. The full path and
+# RUSTUP_AUTO_INSTALL=0 stop a cloned repo from running or installing its own rustc.
+[custom.rust]
+description = 'Rust version, in every folder'
+when = true
+shell = ['cmd', '/d', '/c']
+use_stdin = false
+command = '''set RUSTUP_AUTO_INSTALL=0&for /f tokens^=2 %v in ('%USERPROFILE%\.cargo\bin\rustc.exe --version') do @echo %v'''
+format = '[╡ ](frame)[ ](orange)[$output](text)[ ╞═](frame)'
+
+[package]
+symbol = ' '
+format = '[╡ ](frame)[$symbol](faint)[$version](text)[ ╞═](frame)'
+
+[docker_context]
+symbol = ' '
+format = '[╡ ](frame)[$symbol](blue)[$context](text)[ ╞═](frame)'
+
+[kubernetes]
+disabled = false
+detect_files = ['kustomization.yaml', 'Chart.yaml', 'skaffold.yaml', 'k8s.yaml']
+symbol = '󱃾 '
+format = '[╡ ](frame)[$symbol](blue)[$context( $namespace)](text)[ ╞═](frame)'
+
+[aws]
+symbol = ' '
+format = '[╡ ](frame)[$symbol](orange)[$profile( $region)](text)[ ╞═](frame)'
+
+[jobs]
+symbol = 'JOBS '
+number_threshold = 1
+format = '[╡ ](frame)[$symbol](faint)[$number](teal)[ ╞═](frame)'
+
+[cmd_duration]
+min_time = 500
+format = '[╡ ](frame)[$duration](orange)[ ╞═](frame)'
+
+[memory_usage]
+disabled = false
+threshold = -1
+format = '[╡ ](frame)[RAM ](faint)[$ram_pct](text)[ ╞═](frame)'
+
+[battery]
+# Hidden above 50%.
+format = '([╡ ](frame)[PWR ](faint)[$percentage]($style)[ ╞═](frame))'
+
+[[battery.display]]
+threshold = 20
+style = 'bold red'
+
+[[battery.display]]
+threshold = 50
+style = 'text'
+
+[status]
+disabled = false
+format = '[╡](frame)$symbol([$common_meaning$signal_name$maybe_int ](bold ink bg:red))[╞═](frame)'
+success_symbol = '[ READY ](bold green)'
+symbol = '[ FAULT ](bold ink bg:red)'
+not_executable_symbol = '[ FAULT ](bold ink bg:red)'
+not_found_symbol = '[ FAULT ](bold ink bg:red)'
+sigint_symbol = '[ BREAK ](bold ink bg:red)'
+signal_symbol = '[ FAULT ](bold ink bg:red)'
+
+[character]
+success_symbol = '[▶](glow)'
+error_symbol = '[▶](red)'
+vimcmd_symbol = '[◀](violet)'
+
+# ── toolchains (each shows up inside its own kind of project) ─────────────────
+
+[c]
+version_format = '$major.$minor'
+format = '[╡ ](frame)[ ](blue)[$version](text)[ ╞═](frame)'
+
+[cmake]
+version_format = '$major.$minor'
+format = '[╡ ](frame)[ ](blue)[$version](text)[ ╞═](frame)'
+
+[zig]
+version_format = '$major.$minor'
+format = '[╡ ](frame)[ ](orange)[$version](text)[ ╞═](frame)'
+
+[bun]
+version_format = '$major.$minor'
+format = '[╡ ](frame)[ ](text)[$version](text)[ ╞═](frame)'
+
+[deno]
+version_format = '$major.$minor'
+format = '[╡ ](frame)[ ](text)[$version](text)[ ╞═](frame)'
+
+[python]
+version_format = '$major.$minor'
+detect_env_vars = ['PATH'] # always on
+format = '[╡ ](frame)[ ](blue)[v$version](text)([ $virtualenv](faint))[ ╞═](frame)'
+
+[java]
+version_format = '$major'
+format = '[╡ ](frame)[ ](red)[$version](text)[ ╞═](frame)'
+
+[kotlin]
+version_format = '$major.$minor'
+format = '[╡ ](frame)[ ](violet)[$version](text)[ ╞═](frame)'
+
+[gradle]
+version_format = '$major.$minor'
+format = '[╡ ](frame)[ ](teal)[$version](text)[ ╞═](frame)'
+
+[dotnet]
+version_format = '$major.$minor'
+format = '[╡ ](frame)[ ](violet)[$version](text)[ ╞═](frame)'
+
+[php]
+version_format = '$major.$minor'
+format = '[╡ ](frame)[ ](violet)[$version](text)[ ╞═](frame)'
+
+[ruby]
+version_format = '$major.$minor'
+format = '[╡ ](frame)[ ](red)[$version](text)[ ╞═](frame)'
+
+[lua]
+version_format = '$major.$minor'
+format = '[╡ ](frame)[ ](blue)[$version](text)[ ╞═](frame)'
+
+[dart]
+version_format = '$major.$minor'
+format = '[╡ ](frame)[ ](teal)[$version](text)[ ╞═](frame)'
+
+[haskell]
+version_format = '$major.$minor'
+format = '[╡ ](frame)[ ](violet)[$version](text)[ ╞═](frame)'
+
+[elixir]
+version_format = '$major.$minor'
+format = '[╡ ](frame)[ ](violet)[$version](text)[ ╞═](frame)'
+
+[erlang]
+version_format = '$major'
+format = '[╡ ](frame)[ ](red)[$version](text)[ ╞═](frame)'
+
+[gleam]
+version_format = '$major.$minor'
+format = '[╡ ](frame)[ ](violet)[$version](text)[ ╞═](frame)'

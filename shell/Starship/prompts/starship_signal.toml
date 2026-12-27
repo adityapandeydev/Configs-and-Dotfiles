@@ -1,0 +1,219 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  SIGNAL    complexity ■□□□□
+#
+#  One line. No icons, no numbers, no boxes. Git is a signal meter:
+#
+#      ▌Configs/nvim main ▂▄▆ 24.11 ❱
+#
+#  ▌ status      teal = fine, red = last command failed
+#  ▂ untracked   git has never seen it
+#  ▄ changed     amber = modified, red = deleted
+#  ▆ staged      full signal, ready to commit
+#  █ conflict    a red wall: stop and look
+#  ↑ ↓           commits to push / pull
+#
+#  Try it in this window only:
+#    $env:STARSHIP_CONFIG = "$HOME\Documents\Configs\Prompt-Configs\starship_signal.toml"
+#
+#  Recolour it: every colour lives in the [palettes] block. Copy, rename, change.
+# ─────────────────────────────────────────────────────────────────────────────
+
+palette = 'signal'
+add_newline = true
+command_timeout = 1000
+
+format = """
+$status\
+$directory\
+$git_branch\
+$git_commit\
+$git_state\
+$git_status\
+$c\
+$cmake\
+$rust\
+$golang\
+$zig\
+$nodejs\
+$bun\
+$deno\
+$python\
+$java\
+$kotlin\
+$gradle\
+$dotnet\
+$php\
+$ruby\
+$lua\
+$dart\
+$haskell\
+$elixir\
+$erlang\
+$gleam\
+$cmd_duration\
+$character"""
+
+continuation_prompt = '[▌](faint)'
+
+[palettes.signal]
+bright = "#eceff8"
+text = "#a9b1d6"
+faint = "#6a7196"
+teal = "#27c6d5"
+green = "#7fd6a8"
+blue = "#7aa2f7"
+violet = "#bb9af7"
+amber = "#ffb454"
+orange = "#ff9e64"
+red = "#ff5c72"
+
+[status]
+disabled = false
+format = '$symbol'
+success_symbol = '[▌](teal)'
+symbol = '[▌](red)'
+not_executable_symbol = '[▌](red)'
+not_found_symbol = '[▌](red)'
+sigint_symbol = '[▌](amber)'
+signal_symbol = '[▌](red)'
+
+[directory]
+truncation_length = 2
+truncate_to_repo = true
+truncation_symbol = ''
+use_os_path_sep = false
+read_only = ' ro'
+read_only_style = 'red'
+style = 'text'
+repo_root_style = 'bold bright'
+format = '[$path](bold bright)[$read_only]($read_only_style)'
+repo_root_format = '[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style)'
+
+[git_branch]
+only_attached = true
+truncation_length = 24
+truncation_symbol = '…'
+format = ' [$branch](violet)'
+
+[git_commit]
+format = ' [@$hash](violet)'
+
+[git_state]
+format = ' [$state( $progress_current/$progress_total)](bold amber)'
+rebase = 'rebasing'
+merge = 'merging'
+revert = 'reverting'
+cherry_pick = 'picking'
+bisect = 'bisecting'
+
+# No counts on purpose. Add $count after a bar if you want them back.
+[git_status]
+format = '( $untracked$modified$renamed$deleted$staged$conflicted)$ahead_behind$stashed'
+untracked = '[▂](text)'
+modified = '[▄](amber)'
+renamed = '[▄](blue)'
+deleted = '[▄](red)'
+staged = '[▆](green)'
+conflicted = '[█](red)'
+ahead = ' [↑](teal)'
+behind = ' [↓](teal)'
+diverged = ' [↑↓](amber)'
+stashed = ' [≡](faint)'
+
+[cmd_duration]
+min_time = 2000
+format = ' [$duration](amber)'
+
+[character]
+format = ' $symbol '
+success_symbol = '[❱](bold teal)'
+error_symbol = '[❱](bold red)'
+vimcmd_symbol = '[❮](bold violet)'
+
+# ── toolchains (each shows up inside its own kind of project) ─────────────────
+
+[c]
+version_format = '$major.$minor'
+format = ' [$version](blue)'
+
+[cmake]
+version_format = '$major.$minor'
+format = ' [$version](blue)'
+
+[rust]
+version_format = '$major.$minor'
+format = ' [$version](orange)'
+
+[golang]
+version_format = '$major.$minor'
+format = ' [$version](teal)'
+
+[zig]
+version_format = '$major.$minor'
+format = ' [$version](orange)'
+
+[nodejs]
+version_format = '$major.$minor'
+format = ' [$version](green)'
+
+[bun]
+version_format = '$major.$minor'
+format = ' [$version](text)'
+
+[deno]
+version_format = '$major.$minor'
+format = ' [$version](text)'
+
+[python]
+version_format = '$major.$minor'
+format = ' [$version](blue)'
+
+[java]
+version_format = '$major'
+format = ' [$version](red)'
+
+[kotlin]
+version_format = '$major.$minor'
+format = ' [$version](violet)'
+
+[gradle]
+version_format = '$major.$minor'
+format = ' [$version](teal)'
+
+[dotnet]
+version_format = '$major.$minor'
+format = ' [$version](violet)'
+
+[php]
+version_format = '$major.$minor'
+format = ' [$version](violet)'
+
+[ruby]
+version_format = '$major.$minor'
+format = ' [$version](red)'
+
+[lua]
+version_format = '$major.$minor'
+format = ' [$version](blue)'
+
+[dart]
+version_format = '$major.$minor'
+format = ' [$version](teal)'
+
+[haskell]
+version_format = '$major.$minor'
+format = ' [$version](violet)'
+
+[elixir]
+version_format = '$major.$minor'
+format = ' [$version](violet)'
+
+[erlang]
+version_format = '$major'
+format = ' [$version](red)'
+
+[gleam]
+version_format = '$major.$minor'
+format = ' [$version](violet)'

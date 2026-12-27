@@ -1,0 +1,246 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  LIVERY    complexity ■■□□□
+#
+#  Race car paint. Everything leans forward: slanted slabs split by racing
+#  stripes, in the classic powder blue and orange.
+#
+#      █ Configs ◤◢◤◢◤◢█ main ↑1 ●2 ◤ ◢█ 24.11 ◤ 1m23s 19:42
+#      █◤
+#
+#  The stripes are the status light. They run orange and blue when the last
+#  command worked, and all red when it failed, followed by the reason.
+#
+#  Git: ● staged  ○ modified  ◌ untracked  ✕ deleted  ◆ conflict  ≡ stash
+#
+#  Try it in this window only:
+#    $env:STARSHIP_CONFIG = "$HOME\Documents\Configs\Prompt-Configs\starship_livery.toml"
+#
+#  Recolour it: every colour lives in the [palettes] block. Copy, rename, change.
+# ─────────────────────────────────────────────────────────────────────────────
+
+palette = 'gulf'
+add_newline = true
+command_timeout = 1000
+
+format = """
+$username\
+$directory\
+$status\
+([](panel)$git_branch$git_commit$git_state$git_status[](panel))\
+([](panel)\
+$c\
+$cmake\
+$rust\
+$golang\
+$zig\
+$nodejs\
+$bun\
+$deno\
+$python\
+$java\
+$kotlin\
+$gradle\
+$dotnet\
+$php\
+$ruby\
+$lua\
+$dart\
+$haskell\
+$elixir\
+$erlang\
+$gleam\
+$docker_context\
+[](panel))\
+$jobs\
+$cmd_duration\
+$time\
+$line_break\
+$character"""
+
+continuation_prompt = '[](faint) '
+
+[palettes.gulf]
+paint = "#92c5eb"
+ink = "#0d1b2a"
+panel = "#22344a"
+bright = "#f4f7fb"
+text = "#c3d3e4"
+faint = "#6f87a0"
+s1 = "#ff7a1a"
+s2 = "#f4f7fb"
+s3 = "#3f8fd2"
+f1 = "#ff3b4e"
+f2 = "#d92b45"
+f3 = "#9c2240"
+teal = "#5fd4e0"
+green = "#8fe0a8"
+blue = "#7fbcf0"
+violet = "#c4a7ff"
+orange = "#ff9a4d"
+red = "#ff6b7a"
+
+# Shows only as admin or over SSH.
+[username]
+style_root = 'bold ink bg:s1'
+style_user = 'bold ink bg:s1'
+format = '[ $user ]($style)'
+
+[directory]
+truncation_length = 3
+truncate_to_repo = true
+truncation_symbol = ''
+use_os_path_sep = false
+read_only = ' '
+format = '[ $path$read_only ](bold ink bg:paint)[](paint)'
+repo_root_format = '[ $repo_root](bold ink bg:paint)[$path$read_only ](ink bg:paint)[](paint)'
+
+[status]
+disabled = false
+format = '$symbol([$common_meaning$signal_name$maybe_int ](bold red))'
+success_symbol = '[](s1)[](s2)[](s3)'
+symbol = '[](f1)[](f2)[](f3) '
+not_executable_symbol = '[](f1)[](f2)[](f3) '
+not_found_symbol = '[](f1)[](f2)[](f3) '
+sigint_symbol = '[](f1)[](f2)[](f3) '
+signal_symbol = '[](f1)[](f2)[](f3) '
+
+[git_branch]
+only_attached = true
+truncation_length = 28
+truncation_symbol = '…'
+format = '[ $branch ](bold bright bg:panel)'
+
+[git_commit]
+format = '[ @$hash ](bold bright bg:panel)'
+
+[git_state]
+format = '[$state( $progress_current/$progress_total) ](bold s1 bg:panel)'
+rebase = 'REBASING'
+merge = 'MERGING'
+revert = 'REVERTING'
+cherry_pick = 'PICKING'
+bisect = 'BISECTING'
+
+[git_status]
+format = '$conflicted$staged$renamed$modified$deleted$untracked$stashed$ahead_behind'
+conflicted = '[◆$count ](bold red bg:panel)'
+staged = '[●$count ](green bg:panel)'
+renamed = '[»$count ](green bg:panel)'
+modified = '[○$count ](orange bg:panel)'
+deleted = '[✕$count ](red bg:panel)'
+untracked = '[◌$count ](text bg:panel)'
+stashed = '[≡$count ](faint bg:panel)'
+ahead = '[↑$count ](teal bg:panel)'
+behind = '[↓$count ](teal bg:panel)'
+diverged = '[↑$ahead_count↓$behind_count ](orange bg:panel)'
+
+[docker_context]
+symbol = ' '
+format = '[ $symbol](blue bg:panel)[$context ](text bg:panel)'
+
+[jobs]
+symbol = '&'
+number_threshold = 1
+format = ' [$symbol$number](teal)'
+
+[cmd_duration]
+min_time = 1000
+format = ' [$duration](orange)'
+
+[time]
+disabled = false
+time_format = '%H:%M'
+format = ' [$time](faint)'
+
+[character]
+success_symbol = '[█](paint)'
+error_symbol = '[█](f1)'
+vimcmd_symbol = '[█](violet)'
+
+# ── toolchains (each shows up inside its own kind of project) ─────────────────
+
+[c]
+version_format = '$major.$minor'
+format = '[  ](blue bg:panel)[$version ](text bg:panel)'
+
+[cmake]
+version_format = '$major.$minor'
+format = '[  ](blue bg:panel)[$version ](text bg:panel)'
+
+[rust]
+version_format = '$major.$minor'
+format = '[  ](orange bg:panel)[$version ](text bg:panel)'
+
+[golang]
+version_format = '$major.$minor'
+format = '[  ](teal bg:panel)[$version ](text bg:panel)'
+
+[zig]
+version_format = '$major.$minor'
+format = '[  ](orange bg:panel)[$version ](text bg:panel)'
+
+[nodejs]
+version_format = '$major.$minor'
+format = '[  ](green bg:panel)[$version ](text bg:panel)'
+
+[bun]
+version_format = '$major.$minor'
+format = '[  ](text bg:panel)[$version ](text bg:panel)'
+
+[deno]
+version_format = '$major.$minor'
+format = '[  ](text bg:panel)[$version ](text bg:panel)'
+
+[python]
+version_format = '$major.$minor'
+format = '[  ](blue bg:panel)[$version ](text bg:panel)'
+
+[java]
+version_format = '$major'
+format = '[  ](red bg:panel)[$version ](text bg:panel)'
+
+[kotlin]
+version_format = '$major.$minor'
+format = '[  ](violet bg:panel)[$version ](text bg:panel)'
+
+[gradle]
+version_format = '$major.$minor'
+format = '[  ](teal bg:panel)[$version ](text bg:panel)'
+
+[dotnet]
+version_format = '$major.$minor'
+format = '[  ](violet bg:panel)[$version ](text bg:panel)'
+
+[php]
+version_format = '$major.$minor'
+format = '[  ](violet bg:panel)[$version ](text bg:panel)'
+
+[ruby]
+version_format = '$major.$minor'
+format = '[  ](red bg:panel)[$version ](text bg:panel)'
+
+[lua]
+version_format = '$major.$minor'
+format = '[  ](blue bg:panel)[$version ](text bg:panel)'
+
+[dart]
+version_format = '$major.$minor'
+format = '[  ](teal bg:panel)[$version ](text bg:panel)'
+
+[haskell]
+version_format = '$major.$minor'
+format = '[  ](violet bg:panel)[$version ](text bg:panel)'
+
+[elixir]
+version_format = '$major.$minor'
+format = '[  ](violet bg:panel)[$version ](text bg:panel)'
+
+[erlang]
+version_format = '$major'
+format = '[  ](red bg:panel)[$version ](text bg:panel)'
+
+[gleam]
+version_format = '$major.$minor'
+format = '[  ](violet bg:panel)[$version ](text bg:panel)'

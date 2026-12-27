@@ -1,0 +1,364 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  COCKPIT    complexity ■■■■■
+#
+#  Everything, all the time. A solid instrument panel with a labelled row for each
+#  system and one big status light that you type next to.
+#
+#       SYS   you@machine   ip   shell                 RAM   PWR   date  time
+#       DIR   ~/Documents/Configs                       jobs   last run time
+#       GIT   main ↑1 ●2 ○3 ◌1 +11 −5
+#       ENV   node  python  go  + whatever the project uses     docker  cloud
+#       GO ▶
+#
+#  A blank GIT row means you are not in a repo. GO turns into a red FAULT with the
+#  reason. Node, Python, Go and Rust versions show in every folder; the rest appear
+#  inside their own projects. Best at 110 columns or wider.
+#
+#  Git: ● staged  ○ modified  ◌ untracked  ✕ deleted  ◆ conflict  ≡ stash
+#
+#  Sharing a screenshot? The SYS row shows your username, machine name and
+#  local IP.
+#
+#  Try it in this window only:
+#    $env:STARSHIP_CONFIG = "$HOME\Documents\Configs\Prompt-Configs\starship_cockpit.toml"
+#
+#  Recolour it: every colour lives in the [palettes] block. Copy, rename, change.
+# ─────────────────────────────────────────────────────────────────────────────
+
+palette = 'cockpit'
+add_newline = true
+command_timeout = 1000
+
+format = """
+[ SYS ](bold ink bg:blue)$os$username$hostname$localip$shell\
+$fill\
+$memory_usage$battery$time[ ](bg:blue)
+[ DIR ](bold ink bg:teal)$directory$package\
+$fill\
+$jobs$cmd_duration[ ](bg:teal)
+[ GIT ](bold ink bg:violet)$git_branch$git_commit$git_state$git_status$git_metrics$fill[ ](bg:violet)
+[ ENV ](bold ink bg:green)\
+${custom.node}$python${custom.go}\
+${custom.rust}\
+$c\
+$cmake\
+$zig\
+$bun\
+$deno\
+$java\
+$kotlin\
+$gradle\
+$dotnet\
+$php\
+$ruby\
+$lua\
+$dart\
+$haskell\
+$elixir\
+$erlang\
+$gleam\
+$fill\
+$docker_context$kubernetes$aws$gcloud$azure[ ](bg:green)
+$status$character"""
+
+continuation_prompt = '[ ... ](faint bg:panel) '
+
+[palettes.cockpit]
+panel = "#24283b"
+ink = "#15161e"
+bright = "#eef1ff"
+text = "#c0caf5"
+faint = "#7a83ad"
+blue = "#7aa2f7"
+teal = "#2ac3de"
+green = "#9ece6a"
+violet = "#bb9af7"
+amber = "#e0af68"
+orange = "#ff9e64"
+red = "#f7768e"
+
+[fill]
+symbol = ' '
+style = 'bg:panel'
+
+# ── SYS ──────────────────────────────────────────────────────────────────────
+
+[os]
+disabled = false
+format = '[  $symbol ](blue bg:panel)'
+
+[os.symbols]
+Windows = ''
+Ubuntu = ''
+Debian = ''
+Arch = ''
+Fedora = ''
+Macos = ''
+Linux = ''
+
+[username]
+show_always = true
+style_user = 'bold bright bg:panel'
+style_root = 'bold red bg:panel'
+format = '[ $user]($style)'
+
+[hostname]
+ssh_only = false
+format = '[@$hostname](faint bg:panel)'
+
+[localip]
+disabled = false
+ssh_only = false
+format = '[   󰩠 ](teal bg:panel)[$localipv4](text bg:panel)'
+
+[shell]
+disabled = false
+powershell_indicator = 'PS 5'
+pwsh_indicator = 'PS 7'
+cmd_indicator = 'cmd'
+bash_indicator = 'bash'
+nu_indicator = 'nu'
+format = '[   󰨊 ](blue bg:panel)[$indicator](text bg:panel)'
+
+[memory_usage]
+disabled = false
+threshold = -1
+format = '[󰍛 ](violet bg:panel)[$ram_pct   ](text bg:panel)'
+
+[battery]
+full_symbol = '󰁹'
+charging_symbol = '󰂄'
+discharging_symbol = '󰁹'
+unknown_symbol = '󰁹'
+empty_symbol = '󰂎'
+format = '[$symbol ]($style)[$percentage   ](text bg:panel)'
+
+[[battery.display]]
+threshold = 20
+style = 'bold red bg:panel'
+
+[[battery.display]]
+threshold = 50
+style = 'amber bg:panel'
+
+[[battery.display]]
+threshold = 100
+style = 'green bg:panel'
+
+[time]
+disabled = false
+time_format = '%a %d %b  %H:%M:%S'
+format = '[ ](amber bg:panel)[$time ](bright bg:panel)'
+
+# ── DIR ──────────────────────────────────────────────────────────────────────
+
+[directory]
+truncation_length = 6
+truncate_to_repo = false
+truncation_symbol = '…/'
+use_os_path_sep = false
+read_only = ' '
+read_only_style = 'red bg:panel'
+style = 'teal bg:panel'
+before_repo_root_style = 'faint bg:panel'
+repo_root_style = 'bold bright bg:panel'
+format = '[    ](teal bg:panel)[$path](bold bright bg:panel)[$read_only]($read_only_style)'
+repo_root_format = '[    ](teal bg:panel)[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style)'
+
+[package]
+symbol = ' '
+format = '[   $symbol](orange bg:panel)[$version](text bg:panel)'
+
+[jobs]
+symbol = '󰒓 '
+number_threshold = 1
+format = '[$symbol](teal bg:panel)[$number running   ](text bg:panel)'
+
+[cmd_duration]
+min_time = 0
+show_milliseconds = true
+format = '[󱎫 ](amber bg:panel)[$duration ](text bg:panel)'
+
+# ── GIT ──────────────────────────────────────────────────────────────────────
+
+[git_branch]
+only_attached = true
+truncation_length = 40
+truncation_symbol = '…'
+symbol = ''
+format = '[  $symbol  ](violet bg:panel)[$branch ](bold bright bg:panel)'
+
+[git_commit]
+tag_disabled = false
+tag_symbol = ' '
+format = '[    ](violet bg:panel)[detached @$hash$tag ](bold bright bg:panel)'
+
+[git_state]
+format = '[ $state( $progress_current/$progress_total) ](bold ink bg:amber)[ ](bg:panel)'
+rebase = 'REBASING'
+merge = 'MERGING'
+revert = 'REVERTING'
+cherry_pick = 'PICKING'
+bisect = 'BISECTING'
+
+[git_status]
+format = '$ahead_behind$conflicted$staged$renamed$modified$deleted$untracked$stashed'
+up_to_date = '[ in sync ](faint bg:panel)'
+conflicted = '[ ◆$count ](bold red bg:panel)'
+staged = '[ ●$count ](green bg:panel)'
+renamed = '[ »$count ](green bg:panel)'
+modified = '[ ○$count ](amber bg:panel)'
+deleted = '[ ✕$count ](red bg:panel)'
+untracked = '[ ◌$count ](text bg:panel)'
+stashed = '[ ≡$count ](faint bg:panel)'
+ahead = '[ ↑$count ](teal bg:panel)'
+behind = '[ ↓$count ](teal bg:panel)'
+diverged = '[ ↑$ahead_count ↓$behind_count ](bold orange bg:panel)'
+
+[git_metrics]
+disabled = false
+format = '([ +$added](green bg:panel))([ −$deleted](red bg:panel))[  ](bg:panel)'
+
+# ── ENV ──────────────────────────────────────────────────────────────────────
+
+# Always on. These run node and go directly (no shell in between), so they
+# respect fnm. Delete a block and its name in `format` to drop it.
+[custom.node]
+description = 'Node version, in every folder'
+when = true
+shell = ['node', '--version']
+command = ''
+format = '[   ](green bg:panel)[$output ](text bg:panel)'
+
+[custom.go]
+description = 'Go version, in every folder'
+when = true
+shell = ['go', 'env', 'GOVERSION']
+command = ''
+format = '[   ](teal bg:panel)[$output ](text bg:panel)'
+
+# rustc prints a long line, so cmd keeps just the version number. The full path and
+# RUSTUP_AUTO_INSTALL=0 stop a cloned repo from running or installing its own rustc.
+[custom.rust]
+description = 'Rust version, in every folder'
+when = true
+shell = ['cmd', '/d', '/c']
+use_stdin = false
+command = '''set RUSTUP_AUTO_INSTALL=0&for /f tokens^=2 %v in ('%USERPROFILE%\.cargo\bin\rustc.exe --version') do @echo %v'''
+format = '[   ](orange bg:panel)[$output ](text bg:panel)'
+
+[docker_context]
+symbol = ' '
+format = '[$symbol](blue bg:panel)[$context   ](text bg:panel)'
+
+[kubernetes]
+disabled = false
+symbol = '󱃾 '
+format = '[$symbol](blue bg:panel)[$context( $namespace)   ](text bg:panel)'
+
+[aws]
+symbol = ' '
+format = '[$symbol](orange bg:panel)[$profile( $region)   ](text bg:panel)'
+
+[gcloud]
+symbol = ' '
+format = '[$symbol](blue bg:panel)[$project   ](text bg:panel)'
+
+[azure]
+disabled = false
+symbol = ' '
+format = '[$symbol](teal bg:panel)[$subscription   ](text bg:panel)'
+
+# ── the status light ─────────────────────────────────────────────────────────
+
+[status]
+disabled = false
+format = '$symbol([$common_meaning$signal_name$maybe_int ](bold ink bg:red))'
+success_symbol = '[ 󰸞 GO ](bold ink bg:green)'
+symbol = '[ 󰀦 FAULT ](bold ink bg:red)'
+not_executable_symbol = '[ 󰀦 FAULT ](bold ink bg:red)'
+not_found_symbol = '[ 󰀦 FAULT ](bold ink bg:red)'
+sigint_symbol = '[ 󰀦 ABORT ](bold ink bg:red)'
+signal_symbol = '[ 󰀦 FAULT ](bold ink bg:red)'
+
+[character]
+success_symbol = '[](green)'
+error_symbol = '[](red)'
+vimcmd_symbol = '[](violet)'
+
+# ── toolchains (each shows up inside its own kind of project) ─────────────────
+
+[c]
+version_format = '$major.$minor'
+format = '[   ](blue bg:panel)[$version ](text bg:panel)'
+
+[cmake]
+version_format = '$major.$minor'
+format = '[   ](blue bg:panel)[$version ](text bg:panel)'
+
+[zig]
+version_format = '$major.$minor'
+format = '[   ](orange bg:panel)[$version ](text bg:panel)'
+
+[bun]
+version_format = '$major.$minor'
+format = '[   ](text bg:panel)[$version ](text bg:panel)'
+
+[deno]
+version_format = '$major.$minor'
+format = '[   ](text bg:panel)[$version ](text bg:panel)'
+
+[python]
+version_format = '$major.$minor'
+detect_env_vars = ['PATH'] # always on
+format = '[   ](amber bg:panel)[v$version ](text bg:panel)([$virtualenv ](faint bg:panel))'
+
+[java]
+version_format = '$major'
+format = '[   ](red bg:panel)[$version ](text bg:panel)'
+
+[kotlin]
+version_format = '$major.$minor'
+format = '[   ](violet bg:panel)[$version ](text bg:panel)'
+
+[gradle]
+version_format = '$major.$minor'
+format = '[   ](teal bg:panel)[$version ](text bg:panel)'
+
+[dotnet]
+version_format = '$major.$minor'
+format = '[   ](violet bg:panel)[$version ](text bg:panel)'
+
+[php]
+version_format = '$major.$minor'
+format = '[   ](violet bg:panel)[$version ](text bg:panel)'
+
+[ruby]
+version_format = '$major.$minor'
+format = '[   ](red bg:panel)[$version ](text bg:panel)'
+
+[lua]
+version_format = '$major.$minor'
+format = '[   ](blue bg:panel)[$version ](text bg:panel)'
+
+[dart]
+version_format = '$major.$minor'
+format = '[   ](teal bg:panel)[$version ](text bg:panel)'
+
+[haskell]
+version_format = '$major.$minor'
+format = '[   ](violet bg:panel)[$version ](text bg:panel)'
+
+[elixir]
+version_format = '$major.$minor'
+format = '[   ](violet bg:panel)[$version ](text bg:panel)'
+
+[erlang]
+version_format = '$major'
+format = '[   ](red bg:panel)[$version ](text bg:panel)'
+
+[gleam]
+version_format = '$major.$minor'
+format = '[   ](violet bg:panel)[$version ](text bg:panel)'
