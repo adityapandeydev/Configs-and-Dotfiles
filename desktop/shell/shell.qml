@@ -19,6 +19,7 @@ ShellRoot {
             id: perScreen
             required property var modelData
             Background { screen: perScreen.modelData }
+            Widgets { screen: perScreen.modelData }
             Exclusions { screen: perScreen.modelData }
             Desktop { screen: perScreen.modelData }
         }

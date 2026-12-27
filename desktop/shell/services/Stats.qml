@@ -4,7 +4,7 @@ import Quickshell
 import Quickshell.Io
 import qs.common
 
-// System numbers. Measured only while the system panel is open.
+// System numbers. Measured only while something shows them.
 Singleton {
     id: root
     property real cpu: 0
@@ -15,12 +15,13 @@ Singleton {
     property real up: 0
     property real uptime: 0
     property var last: null
+    property int watchers: 0         // desktop widgets that need the numbers
 
     function rate(n) { return n >= 1e6 ? (n / 1e6).toFixed(1) + " MB/s" : Math.round(n / 1e3) + " KB/s" }
     function since(s) { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return (d ? d + " d " : "") + (h ? h + " h " : "") + (d ? "" : m + " min") }
 
     Process {
-        running: Ui.open === "system"
+        running: Ui.open === "system" || root.watchers > 0
         onRunningChanged: if (!running) root.last = null
         command: ["bash", "-c", `
             for h in /sys/class/hwmon/hwmon*; do case "$(<"$h/name")" in coretemp|k10temp|zenpower) T=$h/temp1_input; break;; esac; done

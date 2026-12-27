@@ -71,6 +71,7 @@ hl.bind(mod .. " + A",         ui("ui toggle controls"))
 hl.bind(mod .. " + ESCAPE",    ui("ui toggle system"))
 hl.bind(mod .. " + W",         ui("ui toggle wallpaper"))
 hl.bind(mod .. " + SHIFT + D", ui("ui toggle dashboard"))
+hl.bind(mod .. " + SHIFT + W", ui("ui toggle widgets"))
 hl.bind(mod .. " + code:34",   ui("wallpaper prev"))
 hl.bind(mod .. " + code:35",   ui("wallpaper next"))
 
