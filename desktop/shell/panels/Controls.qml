@@ -55,7 +55,7 @@ Panel {
             Row {
                 anchors { right: parent.right; verticalCenter: parent.verticalCenter } spacing: 8
                 IconButton { rest: Theme.raised; implicitWidth: 42; implicitHeight: 42; icon: "overview"; onClicked: Ui.toggle("overview") }
-                IconButton { rest: Theme.raised; implicitWidth: 42; implicitHeight: 42; icon: "lock"; onClicked: { Ui.close(); Quickshell.execDetached(["sh", "-c", "pidof hyprlock || hyprlock"]) } }
+                IconButton { rest: Theme.raised; implicitWidth: 42; implicitHeight: 42; icon: "lock"; onClicked: { Ui.close(); Quickshell.execDetached([Quickshell.shellDir + "/../scripts/lock.sh"]) } }
                 IconButton { rest: Theme.raised; implicitWidth: 42; implicitHeight: 42; icon: "power"; onClicked: Ui.toggle("system") }
             }
         }

@@ -31,7 +31,8 @@ hl.config({
     },
     dwindle = { preserve_split = true },
     animations = { enabled = true },
-    misc = { disable_hyprland_logo = true, force_default_wallpaper = 0 },
+    misc = { allow_session_lock_restore = true,  -- hyprlock may take over if the lock crashes
+        disable_hyprland_logo = true, force_default_wallpaper = 0 },
     binds = { workspace_back_and_forth = true, allow_workspace_cycles = true },
     input = {
         kb_layout = "us", numlock_by_default = true, follow_mouse = 1,
@@ -83,7 +84,7 @@ hl.bind(mod .. " + B",         run("zen-browser"))
 hl.bind(mod .. " + SHIFT + C", run("code"))
 hl.bind(mod .. " + SHIFT + Z", run(home .. "/.local/bin/zed"))
 hl.bind(mod .. " + G",         run(home .. "/.config/Scripts/lazygit-smart.sh"))
-hl.bind(mod .. " + M",         run("pidof hyprlock || hyprlock"))
+hl.bind(mod .. " + M",         run(root .. "/scripts/lock.sh"))
 hl.bind("PRINT",               run([[mkdir -p ~/Pictures/Screenshots; f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png; grim "$f" && notify-send -i "$f" Screenshot "Saved to Pictures/Screenshots"]]))
 hl.bind("SHIFT + PRINT",       run([[mkdir -p ~/Pictures/Screenshots; f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png; a=$(slurp) && grim -g "$a" "$f" && notify-send -i "$f" Screenshot "Saved to Pictures/Screenshots"]]))
 

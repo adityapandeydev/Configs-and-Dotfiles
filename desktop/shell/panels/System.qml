@@ -101,7 +101,7 @@ Panel {
         Card { width: parent.width; height: 104; Player { x: 10; y: 10; width: parent.width - 20 } }
         Row {
             spacing: 10
-            Leave { icon: "lock"; label: "Lock"; ask: false; command: ["sh", "-c", "pidof hyprlock || hyprlock"] }
+            Leave { icon: "lock"; label: "Lock"; ask: false; command: [Quickshell.shellDir + "/../scripts/lock.sh"] }
             Leave { icon: "moon"; label: "Sleep"; command: ["systemctl", "suspend"] }
             Leave { icon: "logout"; label: "Log out"; command: ["sh", "-c", "if uwsm check is-active >/dev/null 2>&1; then uwsm stop; else hyprctl dispatch 'hl.dsp.exit()'; fi"] }
             Leave { icon: "restart"; label: "Restart"; command: ["systemctl", "reboot"] }

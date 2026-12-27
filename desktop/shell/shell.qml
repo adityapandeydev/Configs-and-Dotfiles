@@ -13,6 +13,7 @@ ShellRoot {
     // Start the wallpaper service now; services only load when something uses them.
     readonly property int wallpapers: Wallpapers.files.length
     Terminal {}
+    LockLook { }
 
     Variants {
         model: Quickshell.screens

@@ -120,3 +120,13 @@ function fetch(list) {
     shades.forEach((L, i) => out["jet" + i] = hex(L, main * strength[i], h))
     return out
 }
+
+// Colours for the lock and the login screen, as lines of an SDDM theme.conf. "dim" is how much the
+// wallpaper is darkened: just enough for white text on nearly all of it.
+function look(list, dark) {
+    const c = make(list, dark), all = list.reduce((s, p) => s + p.n, 0) || 1
+    const shade = (hex, d) => "#" + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * (1 - d)).toString(16).padStart(2, "0")).join("")
+    let dim = 0.5
+    while (dim < 0.72 && list.reduce((s, p) => s + (contrast("#ffffff", shade(p.hex, dim)) < 4.5 ? p.n : 0), 0) / all > 0.03) dim += 0.02
+    return ["shell", "raised", "ink", "muted", "accent", "accentInk"].map(k => `${k}="${c[k]}"`).concat(`dim="${dim.toFixed(2)}"`).join("\n")
+}

@@ -7,6 +7,8 @@ Hyprland plus our own Quickshell shell. `~/.config/hypr` points to `hypr/` here.
 - `mockup/index.html`: the locked design. Follow it when changing anything.
 - `shell/`: bar, dock, launcher, dashboard, controls, notifications, volume/brightness pop-up, workspace rail, overview, wallpaper, files.
 - `hypr/`: Hyprland, idle and lock screen settings.
+- `lock/`: the lock screen. `Face.qml` is everything you see, and the login screen uses the same file. `scripts/lock.sh` starts it, and starts hyprlock if it ever fails.
+- `login/`: the login screen after boot, for SDDM. `sudo desktop/scripts/login-screen.sh on` installs it (run it again after changing `login/` or `lock/Face.qml`), `off` goes back to the theme used before. Picture and colours follow the wallpaper by themselves.
 - `scripts/try.sh`: opens it in a window over the current desktop. Use ALT instead of SUPER there.
 - `scripts/switch.sh new | old | status`: moves between this and the old desktop without logging out.
 - `scripts/shell.sh`: starts the shell, restarts it after a crash, and falls back to the old bar if it keeps crashing.
