@@ -1,28 +1,32 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
+# The desktop fills these colours in from the wallpaper and saves the result in
+# ~/.local/state/desktop/prompt.toml, which zsh uses. The ones below are for when that is missing.
+palette = "wallpaper"
+
 format = """
-[](#eb6f92)\
+[](fg:user)\
 $os\
 $username\
-[](bg:#f6c177 fg:#eb6f92)\
+[](bg:folder fg:user)\
 $directory\
-[](bg:#31748f fg:#f6c177)\
+[](bg:git fg:folder)\
 $git_branch\
 $git_status\
-[](fg:#31748f bg:#9ccfd8)\
+[](fg:git bg:code)\
 $c\
 $rust\
 $golang\
 $nodejs\
 $python\
-[](fg:#9ccfd8 bg:#c4a7e7)\
+[](fg:code bg:clock)\
 $time\
-[ ](fg:#c4a7e7)\
+[ ](fg:clock)\
 $line_break$character"""
 
 [os]
 disabled = false
-style = "bg:#eb6f92 fg:#191724"
+style = "bg:user fg:user_text"
 
 [os.symbols]
 Windows = ""
@@ -48,66 +52,79 @@ RedHatEnterprise = "󱄛"
 
 [username]
 show_always = true
-style_user = "bg:#eb6f92 fg:#191724"
-style_root = "bg:#eb6f92 fg:#191724"
+style_user = "bg:user fg:user_text"
+style_root = "bg:user fg:user_text"
 format = '[ $user ]($style)'
 
 [directory]
-style = "fg:#191724 bg:#f6c177"
+style = "fg:folder_text bg:folder"
 format = "[ $path ]($style)"
 
 [git_branch]
-style = "bg:#31748f fg:#191724"
-format = '[[  $branch ](fg:#191724 bg:#31748f)]($style)'
+style = "bg:git fg:git_text"
+format = '[[  $branch ](fg:git_text bg:git)]($style)'
 
 [git_status]
 disabled = false
-style = "bg:#31748f fg:#191724"
-format = '[[($all_status$ahead_behind )](fg:#191724 bg:#31748f)]($style)'
-up_to_date = '[ ✓](bg:#31748f fg:#191724)'
-untracked = '[?($count)](bg:#31748f fg:#191724)'
-stashed = '[$](bg:#31748f fg:#191724)'
-modified = '[!($count)](bg:#31748f fg:#191724)'
-renamed = '[»($count)](bg:#31748f fg:#191724)'
-deleted = '[✘($count)](bg:#31748f fg:#191724)'
-staged = '[++($count)](bg:#31748f fg:#191724)'
-ahead = '[⇡($count)](bg:#31748f fg:#191724)'
-diverged = '⇕[(bg:#31748f fg:#191724)[⇡($ahead_count)](bg:#31748f fg:#191724)[⇣($behind_count)](bg:#31748f fg:#191724)](bg:#31748f fg:#191724)'
-behind = '[⇣($count)](bg:#31748f fg:#191724)'
+style = "bg:git fg:git_text"
+format = '[[($all_status$ahead_behind )](fg:git_text bg:git)]($style)'
+up_to_date = '[ ✓](bg:git fg:git_text)'
+untracked = '[?($count)](bg:git fg:git_text)'
+stashed = '[$](bg:git fg:git_text)'
+modified = '[!($count)](bg:git fg:git_text)'
+renamed = '[»($count)](bg:git fg:git_text)'
+deleted = '[✘($count)](bg:git fg:git_text)'
+staged = '[++($count)](bg:git fg:git_text)'
+ahead = '[⇡($count)](bg:git fg:git_text)'
+diverged = '⇕[(bg:git fg:git_text)[⇡($ahead_count)](bg:git fg:git_text)[⇣($behind_count)](bg:git fg:git_text)](bg:git fg:git_text)'
+behind = '[⇣($count)](bg:git fg:git_text)'
 
 [time]
 disabled = false
 time_format = "%R"
-style = "bg:#c4a7e7 fg:#191724"
-format = '[[  $time ](fg:#191724 bg:#c4a7e7)]($style)'
+style = "bg:clock fg:clock_text"
+format = '[[  $time ](fg:clock_text bg:clock)]($style)'
 
 [character]
 disabled = false
-success_symbol = '[[➜](bold fg:#9ccfd8) ❯](#9ccfd8)'
-error_symbol = '[[➜](bold fg:#eb6f92) ❯](#9ccfd8)'
+success_symbol = '[[➜](bold fg:arrow) ❯](fg:arrow)'
+error_symbol = '[[➜](bold fg:wrong) ❯](fg:arrow)'
 
 [c]
 symbol = ""
-style = "bg:#9ccfd8"
-format = '[[ $symbol( $version) ](fg:#191724 bg:#9ccfd8)]($style)'
+style = "bg:code"
+format = '[[ $symbol( $version) ](fg:code_text bg:code)]($style)'
 
 [rust]
 symbol = ""
-style = "bg:#9ccfd8"
-format = '[[ $symbol( $version) ](fg:#191724 bg:#9ccfd8)]($style)'
+style = "bg:code"
+format = '[[ $symbol( $version) ](fg:code_text bg:code)]($style)'
 
 [golang]
 symbol = ""
-style = "bg:#9ccfd8"
-format = '[[ $symbol( $version) ](fg:#191724 bg:#9ccfd8)]($style)'
+style = "bg:code"
+format = '[[ $symbol( $version) ](fg:code_text bg:code)]($style)'
 
 [nodejs]
 symbol = ""
-style = "bg:#9ccfd8"
-format = '[[ $symbol( $version) ](fg:#191724 bg:#9ccfd8)]($style)'
+style = "bg:code"
+format = '[[ $symbol( $version) ](fg:code_text bg:code)]($style)'
 
 [python]
 symbol = ""
-style = "bg:#9ccfd8"
-format = '[[ $symbol( $version) ](fg:#191724 bg:#9ccfd8)]($style)'
+style = "bg:code"
+format = '[[ $symbol( $version) ](fg:code_text bg:code)]($style)'
 
+[palettes.wallpaper]
+user = "#eb6f92"
+user_text = "#191724"
+folder = "#f6c177"
+folder_text = "#191724"
+git = "#31748f"
+git_text = "#191724"
+code = "#9ccfd8"
+code_text = "#191724"
+clock = "#c4a7e7"
+clock_text = "#191724"
+arrow = "#9ccfd8"
+wrong = "#eb6f92"

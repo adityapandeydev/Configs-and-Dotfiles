@@ -1,6 +1,8 @@
 # Created by newuser for 5.9
 
 # prompt configuration
+# The desktop writes this copy with the wallpaper's colours. Starship reads it again for every prompt.
+[[ -s ~/.local/state/desktop/prompt.toml ]] && export STARSHIP_CONFIG=~/.local/state/desktop/prompt.toml
 eval "$(starship init zsh)"
 
 autoload -Uz compinit

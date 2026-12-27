@@ -40,6 +40,8 @@ Changing workspace turns a globe (`shell/panels/Globe.qml`): by key, three-finge
 
 All colours come from the wallpaper (`shell/common/Palette.js`): its main colour tints the bars and panels, a second one marks what is active, and text is adjusted until it is readable on both.
 
+The terminal prompt follows too: the shell fills the colours into a copy of `../shell/Starship/starship.toml`, saved as `~/.local/state/desktop/prompt.toml`. Edit the original; the copy is made again by itself.
+
 Each bar item opens only its own control, right under it: Wi-Fi, Bluetooth, brightness, volume, microphone. The CachyOS icon and the battery open the system panel.
 In the Wi-Fi and Bluetooth panel, hold a card to connect and hold the disc to disconnect. Right-click a saved one to forget it.
 

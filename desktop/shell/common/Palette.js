@@ -80,3 +80,25 @@ function make(list, dark) {
         danger: readable(dark ? 0.66 : 0.55, 0.2, 24, grounds, 3, dark)
     }
 }
+
+// Colours for the terminal prompt. The terminal is always dark, so this does not follow light mode.
+function prompt(list) {
+    const p = choose(list), h = p.main.h, H = p.second.h, ground = "#1e1e2e"
+    const main = p.grey ? 0.02 : Math.max(0.06, Math.min(0.13, p.main.c)), pop = Math.max(p.grey ? 0.07 : 0.1, Math.min(0.17, p.second.c * 1.2))
+    const out = {}
+    const block = (name, L, C, hue) => {
+        const inks = [hex(0.2, 0.03, hue), hex(0.98, 0.01, hue)]
+        let back = hex(L, C, hue)
+        const ink = contrast(inks[0], back) > contrast(inks[1], back) ? inks[0] : inks[1]
+        for (let i = 0; i < 40 && contrast(ink, back) < 5.5; i++) { L += ink === inks[0] ? 0.01 : -0.01; back = hex(L, C, hue) }
+        out[name] = back; out[name + "_text"] = ink
+    }
+    block("user", H > 60 && H < 200 ? 0.82 : 0.74, pop, H)
+    block("folder", 0.80, main * 0.85, h)
+    block("git", 0.46, main, h)
+    block("code", 0.36, main * 0.8, h)
+    block("clock", 0.42, pop * 0.65, H)
+    out.arrow = readable(0.80, pop, H, [ground], 6, true)
+    out.wrong = readable(0.70, 0.19, 24, [ground], 5, true)
+    return out
+}
