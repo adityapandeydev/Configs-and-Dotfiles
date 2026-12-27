@@ -12,7 +12,7 @@ import qs.files
 ShellRoot {
     // Start the wallpaper service now; services only load when something uses them.
     readonly property int wallpapers: Wallpapers.files.length
-    Prompt {}
+    Terminal {}
 
     Variants {
         model: Quickshell.screens

@@ -71,6 +71,11 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
 alias update="sudo pacman -Syu"
 alias btop="btop --force-utf"
 alias ff="fastfetch"
+# The desktop keeps a copy of the fastfetch config in the wallpaper's colours.
+fastfetch() {
+    local look=~/.local/state/desktop/fastfetch.jsonc
+    if [[ -s $look ]]; then command fastfetch -c $look "$@"; else command fastfetch "$@"; fi
+}
 alias c="clear"
 alias q="exit"
 alias ..="cd .."

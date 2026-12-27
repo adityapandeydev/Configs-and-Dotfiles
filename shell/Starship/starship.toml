@@ -1,32 +1,25 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-# The desktop fills these colours in from the wallpaper and saves the result in
-# ~/.local/state/desktop/prompt.toml, which zsh uses. The ones below are for when that is missing.
+# A small card: the system icon on a tile, the details beside it, and you type next to the tile.
+#
+#   ▗▄▄▄▖   name   language   time
+#   ▐ 󰣇 ▌   folder   branch and changes
+#   ▝▀▀▀▘   ➜ ❯
+#
+# The desktop fills the colours at the bottom in from the wallpaper and saves the result in
+# ~/.local/state/desktop/prompt.toml, which zsh uses. The ones here are for when that is missing.
+# Other designs are in prompts/. To try one in this window: export STARSHIP_CONFIG=<file>
 palette = "wallpaper"
 
 format = """
-[](fg:user)\
-$os\
-$username\
-[](bg:folder fg:user)\
-$directory\
-[](bg:git fg:folder)\
-$git_branch\
-$git_status\
-[](fg:git bg:code)\
-$c\
-$rust\
-$golang\
-$nodejs\
-$python\
-[](fg:code bg:clock)\
-$time\
-[ ](fg:clock)\
-$line_break$character"""
+[▗▄▄▄▖](fg:user)  $username$c$rust$golang$nodejs$python$time
+[▐](fg:user)[ ](bg:user)$os[ ](bg:user)[▌](fg:user)  $directory$git_branch$git_status
+[▝▀▀▀▘](fg:user)  $character"""
 
 [os]
 disabled = false
-style = "bg:user fg:user_text"
+style = "bold bg:user fg:user_text"
+format = "[$symbol]($style)"
 
 [os.symbols]
 Windows = ""
@@ -52,79 +45,68 @@ RedHatEnterprise = "󱄛"
 
 [username]
 show_always = true
-style_user = "bg:user fg:user_text"
-style_root = "bg:user fg:user_text"
-format = '[ $user ]($style)'
+style_user = "bold fg:ink"
+style_root = "bold fg:wrong"
+format = "[$user]($style)"
 
 [directory]
-style = "fg:folder_text bg:folder"
-format = "[ $path ]($style)"
+style = "bold fg:folder"
+read_only = " 󰌾"
+read_only_style = "fg:quiet"
+format = "[$path]($style)[$read_only]($read_only_style)"
 
 [git_branch]
-style = "bg:git fg:git_text"
-format = '[[  $branch ](fg:git_text bg:git)]($style)'
+format = "[    $branch](fg:label)"
 
 [git_status]
-disabled = false
-style = "bg:git fg:git_text"
-format = '[[($all_status$ahead_behind )](fg:git_text bg:git)]($style)'
-up_to_date = '[ ✓](bg:git fg:git_text)'
-untracked = '[?($count)](bg:git fg:git_text)'
-stashed = '[$](bg:git fg:git_text)'
-modified = '[!($count)](bg:git fg:git_text)'
-renamed = '[»($count)](bg:git fg:git_text)'
-deleted = '[✘($count)](bg:git fg:git_text)'
-staged = '[++($count)](bg:git fg:git_text)'
-ahead = '[⇡($count)](bg:git fg:git_text)'
-diverged = '⇕[(bg:git fg:git_text)[⇡($ahead_count)](bg:git fg:git_text)[⇣($behind_count)](bg:git fg:git_text)](bg:git fg:git_text)'
-behind = '[⇣($count)](bg:git fg:git_text)'
+format = "[( $all_status$ahead_behind)](fg:quiet)"
+up_to_date = " ✓"
+untracked = " ?$count"
+stashed = " \\$$count"
+modified = " !$count"
+renamed = " »$count"
+deleted = " ✘$count"
+staged = " ++$count"
+conflicted = " =$count"
+ahead = " ⇡$count"
+behind = " ⇣$count"
+diverged = " ⇡$ahead_count ⇣$behind_count"
 
 [time]
 disabled = false
 time_format = "%R"
-style = "bg:clock fg:clock_text"
-format = '[[  $time ](fg:clock_text bg:clock)]($style)'
+format = "[    $time](fg:quiet)"
 
 [character]
-disabled = false
-success_symbol = '[[➜](bold fg:arrow) ❯](fg:arrow)'
-error_symbol = '[[➜](bold fg:wrong) ❯](fg:arrow)'
+success_symbol = "[[➜](bold fg:arrow) ❯](fg:arrow)"
+error_symbol = "[[➜](bold fg:wrong) ❯](fg:arrow)"
 
 [c]
 symbol = ""
-style = "bg:code"
-format = '[[ $symbol( $version) ](fg:code_text bg:code)]($style)'
+format = "[  $symbol( $version)](fg:label)"
 
 [rust]
 symbol = ""
-style = "bg:code"
-format = '[[ $symbol( $version) ](fg:code_text bg:code)]($style)'
+format = "[  $symbol( $version)](fg:label)"
 
 [golang]
 symbol = ""
-style = "bg:code"
-format = '[[ $symbol( $version) ](fg:code_text bg:code)]($style)'
+format = "[  $symbol( $version)](fg:label)"
 
 [nodejs]
 symbol = ""
-style = "bg:code"
-format = '[[ $symbol( $version) ](fg:code_text bg:code)]($style)'
+format = "[  $symbol( $version)](fg:label)"
 
 [python]
 symbol = ""
-style = "bg:code"
-format = '[[ $symbol( $version) ](fg:code_text bg:code)]($style)'
+format = "[  $symbol( $version)](fg:label)"
 
 [palettes.wallpaper]
-user = "#eb6f92"
+user = "#f6c177"
 user_text = "#191724"
 folder = "#f6c177"
-folder_text = "#191724"
-git = "#31748f"
-git_text = "#191724"
-code = "#9ccfd8"
-code_text = "#191724"
-clock = "#c4a7e7"
-clock_text = "#191724"
+ink = "#e0def4"
+label = "#9ccfd8"
+quiet = "#a6a1c4"
 arrow = "#9ccfd8"
 wrong = "#eb6f92"

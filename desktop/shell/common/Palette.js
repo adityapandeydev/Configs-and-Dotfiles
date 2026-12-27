@@ -102,3 +102,18 @@ function prompt(list) {
     out.wrong = readable(0.70, 0.19, 24, [ground], 5, true)
     return out
 }
+
+// Colours for fastfetch: its panel, and the jet shaded from dark to light in the main colour.
+function fetch(list) {
+    const p = choose(list), h = p.main.h, H = p.second.h, ground = "#1e1e2e", t = prompt(list)
+    const main = p.grey ? 0.02 : Math.max(0.05, Math.min(0.12, p.main.c)), pop = Math.max(p.grey ? 0.07 : 0.1, Math.min(0.17, p.second.c * 1.2))
+    const out = {
+        ink: readable(0.93, 0.012, h, [ground], 9, true), label: t.arrow, quiet: readable(0.72, 0.03, h, [ground], 6, true),
+        line: hex(0.62, main * 0.7, h), head: readable(0.82, main * 0.8, h, [ground], 7, true),
+        good: hex(0.76, pop, H), warn: hex(0.86, 0.15, 90), bad: t.wrong, empty: hex(0.46, main * 0.5, h),
+        glass0: hex(0.70, pop, H), glass1: hex(0.87, pop * 0.7, H), fire0: hex(0.75, pop, H), fire1: hex(0.95, pop * 0.35, H)
+    }
+    const shades = [0.36, 0.47, 0.58, 0.69, 0.81, 0.94], strength = [0.8, 0.95, 1, 1, 0.75, 0.3]
+    shades.forEach((L, i) => out["jet" + i] = hex(L, main * strength[i], h))
+    return out
+}

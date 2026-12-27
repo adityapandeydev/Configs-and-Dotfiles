@@ -1,0 +1,130 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# The desktop fills these colours in from the wallpaper and saves the result in
+# ~/.local/state/desktop/prompt.toml, which zsh uses. The ones below are for when that is missing.
+palette = "wallpaper"
+
+format = """
+[](fg:user)\
+$os\
+$username\
+[](bg:folder fg:user)\
+$directory\
+[](bg:git fg:folder)\
+$git_branch\
+$git_status\
+[](fg:git bg:code)\
+$c\
+$rust\
+$golang\
+$nodejs\
+$python\
+[](fg:code bg:clock)\
+$time\
+[ ](fg:clock)\
+$line_break$character"""
+
+[os]
+disabled = false
+style = "bg:user fg:user_text"
+
+[os.symbols]
+Windows = ""
+Ubuntu = "󰕈"
+SUSE = ""
+Raspbian = "󰐿"
+Mint = "󰣭"
+Macos = "󰀵"
+Manjaro = ""
+Linux = "󰌽"
+Gentoo = "󰣨"
+Fedora = "󰣛"
+Alpine = ""
+Amazon = ""
+Android = ""
+Arch = "󰣇"
+CachyOS = "󰣇"
+Artix = "󰣇"
+CentOS = ""
+Debian = "󰣚"
+Redhat = "󱄛"
+RedHatEnterprise = "󱄛"
+
+[username]
+show_always = true
+style_user = "bg:user fg:user_text"
+style_root = "bg:user fg:user_text"
+format = '[ $user ]($style)'
+
+[directory]
+style = "fg:folder_text bg:folder"
+format = "[ $path ]($style)"
+
+[git_branch]
+style = "bg:git fg:git_text"
+format = '[[  $branch ](fg:git_text bg:git)]($style)'
+
+[git_status]
+disabled = false
+style = "bg:git fg:git_text"
+format = '[[($all_status$ahead_behind )](fg:git_text bg:git)]($style)'
+up_to_date = '[ ✓](bg:git fg:git_text)'
+untracked = '[?($count)](bg:git fg:git_text)'
+stashed = '[$](bg:git fg:git_text)'
+modified = '[!($count)](bg:git fg:git_text)'
+renamed = '[»($count)](bg:git fg:git_text)'
+deleted = '[✘($count)](bg:git fg:git_text)'
+staged = '[++($count)](bg:git fg:git_text)'
+ahead = '[⇡($count)](bg:git fg:git_text)'
+diverged = '⇕[(bg:git fg:git_text)[⇡($ahead_count)](bg:git fg:git_text)[⇣($behind_count)](bg:git fg:git_text)](bg:git fg:git_text)'
+behind = '[⇣($count)](bg:git fg:git_text)'
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:clock fg:clock_text"
+format = '[[  $time ](fg:clock_text bg:clock)]($style)'
+
+[character]
+disabled = false
+success_symbol = '[[➜](bold fg:arrow) ❯](fg:arrow)'
+error_symbol = '[[➜](bold fg:wrong) ❯](fg:arrow)'
+
+[c]
+symbol = ""
+style = "bg:code"
+format = '[[ $symbol( $version) ](fg:code_text bg:code)]($style)'
+
+[rust]
+symbol = ""
+style = "bg:code"
+format = '[[ $symbol( $version) ](fg:code_text bg:code)]($style)'
+
+[golang]
+symbol = ""
+style = "bg:code"
+format = '[[ $symbol( $version) ](fg:code_text bg:code)]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:code"
+format = '[[ $symbol( $version) ](fg:code_text bg:code)]($style)'
+
+[python]
+symbol = ""
+style = "bg:code"
+format = '[[ $symbol( $version) ](fg:code_text bg:code)]($style)'
+
+[palettes.wallpaper]
+user = "#eb6f92"
+user_text = "#191724"
+folder = "#f6c177"
+folder_text = "#191724"
+git = "#31748f"
+git_text = "#191724"
+code = "#9ccfd8"
+code_text = "#191724"
+clock = "#c4a7e7"
+clock_text = "#191724"
+arrow = "#9ccfd8"
+wrong = "#eb6f92"

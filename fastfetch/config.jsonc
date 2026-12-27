@@ -1,189 +1,64 @@
+// Su-57 "Felon" and a panel in the colours of the wallpaper.
+//
+// The desktop shell swaps the colours listed here for the wallpaper's own, in this file and in su57.txt,
+// and saves the result in ~/.local/state/desktop, which zsh uses. Edit this file, not the copy.
+// Without the desktop these colours are used. Each one must stay different from the others.
+//
+//   ink     #dfe6ee    label #e6ad5c    quiet #93a1b3    line  #6b7f97    head  #a9c4e2
+//   good    #e3a94f    warn  #ffd166    bad   #ff6b6b    empty #3a4657
+//   jet0    #26303f    jet1  #3c4d66    jet2  #55708f    jet3  #7494b8    jet4  #9dbbdc    jet5  #dcebfb
+//   glass0  #e0913f    glass1 #ffd08a   fire0 #f08a3c    fire1 #ffe9b8
 {
-    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-
-    "logo": {
-        "source": "/home/adityapandey/Aditya/Configs-and-Dotfiles/fastfetch/logo.png",
-        "type": "kitty",
-        "height": 16,
-        "width": 32,
-        "padding": {
-            "top": 3,
-            "left": 4
-        }
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "type": "file-raw",
+    "source": "~/Aditya/Configs-and-Dotfiles/fastfetch/su57.txt",
+    "width": 34, "height": 24,
+    "padding": { "top": 1, "left": 2, "right": 5 }
+  },
+  "display": {
+    "brightColor": false,
+    "separator": "",
+    "key": { "width": 13 },
+    "color": { "keys": "#e6ad5c", "output": "#dfe6ee" },
+    "size": { "ndigits": 1 },
+    "bar": {
+      "width": 18,
+      "char": { "elapsed": "■", "total": "·" },
+      "border": { "left": "", "right": "" },
+      "color": { "elapsed": "auto", "total": "#3a4657" }
     },
+    "percent": { "type": ["num", "bar", "bar-monochrome"], "color": { "green": "#e3a94f", "yellow": "#ffd166", "red": "#ff6b6b" } }
+  },
+  "modules": [
+    { "type": "title", "format": "{##dfe6ee}{user-name}{##93a1b3} @ {host-name}   {##e6ad5c}Su-57 Felon{#}" },
+    "break",
 
-    "modules": [
-        "break",
+    { "type": "custom", "format": "{##e6ad5c}▲ {##a9c4e2}airframe {##6b7f97}───────────────────────────────────────────{#}" },
+    { "type": "host", "key": "  laptop", "format": "{vendor} {name}" },
+    // ~27 skips "12th Gen Intel(R) Core(TM) "
+    { "type": "cpu", "key": "  cpu", "format": "{name~27}  {##93a1b3}{cores-physical} cores, {cores-logical} threads, {freq-max}{#}" },
+    { "type": "gpu", "key": "  gpu", "hideType": "integrated", "format": "{name}" },
+    { "type": "gpu", "key": "  igpu", "hideType": "discrete", "format": "{name}" },
+    { "type": "display", "key": "  screen", "format": "{width}×{height}  {##93a1b3}{refresh-rate} Hz{#}" },
+    "break",
 
-        {
-            "type": "custom",
-            "format": "┌────────────────────── Hardware ──────────────────────┐",
-            "outputColor": "red"
-        },
+    { "type": "custom", "format": "{##e6ad5c}▲ {##a9c4e2}fuel {##6b7f97}───────────────────────────────────────────────{#}" },
+    { "type": "memory", "key": "  ram", "percent": { "green": 70, "yellow": 90 }, "format": "{percentage-bar} {percentage>4}  {##93a1b3}{used} of {total}{#}" },
+    { "type": "disk", "key": "  disk", "folders": "/", "percent": { "green": 70, "yellow": 90 }, "format": "{size-percentage-bar} {size-percentage>4}  {##93a1b3}{size-used} of {size-total}{#}" },
+    { "type": "battery", "key": "  battery", "format": "{capacity-bar} {capacity>4}  {##93a1b3}{status}{?time-formatted}, {time-formatted} left{?}{#}" },
+    "break",
 
-        {
-            "type": "title",
-            "key": " PC",
-            "keyColor": "green"
-        },
-
-        {
-            "type": "host",
-            "key": "│ ├󰌢 Host",
-            "keyColor": "green"
-        },
-
-        {
-            "type": "cpu",
-            "key": "│ ├󰍛 CPU",
-            "showPeCoreCount": true,
-            "format": "{1}",
-            "keyColor": "green"
-        },
-
-        {
-            "type": "gpu",
-            "key": "│ ├󰍛 GPU",
-            "keyColor": "green"
-        },
-
-        {
-            "type": "memory",
-            "key": "└ └󰍛 Memory",
-            "keyColor": "green"
-        },
-
-        {
-            "type": "custom",
-            "format": "└──────────────────────────────────────────────────────┘",
-            "outputColor": "red"
-        },
-
-        "break",
-
-        {
-            "type": "custom",
-            "format": "┌────────────────────── Software ──────────────────────┐",
-            "outputColor": "red"
-        },
-
-        {
-            "type": "os",
-            "key": " OS",
-            "keyColor": "yellow"
-        },
-
-        {
-            "type": "kernel",
-            "key": "│ ├ Kernel",
-            "keyColor": "yellow"
-        },
-
-        {
-            "type": "packages",
-            "key": "│ ├󰏖 Packages",
-            "keyColor": "yellow"
-        },
-
-        {
-            "type": "shell",
-            "key": "│ ├ Shell",
-            "keyColor": "yellow"
-        },
-
-        {
-            "type": "terminal",
-            "key": "│ ├󰞷 Terminal",
-            "keyColor": "yellow"
-        },
-
-        {
-            "type": "terminalfont",
-            "key": "│ ├󰛖 Term Font",
-            "keyColor": "yellow"
-        },
-
-        {
-            "type": "display",
-            "key": "│ ├󰍹 Display",
-            "keyColor": "yellow"
-        },
-
-        {
-            "type": "command",
-            "key": "│ ├󰅐 OS Age",
-            "keyColor": "yellow",
-            "text": "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days"
-        },
-
-        {
-            "type": "uptime",
-            "key": "└ └󰅐 Uptime",
-            "keyColor": "yellow"
-        },
-
-        {
-            "type": "custom",
-            "format": "└──────────────────────────────────────────────────────┘",
-            "outputColor": "red"
-        },
-
-        "break",
-
-        {
-            "type": "custom",
-            "format": "┌──────────────────── Desktop / WM ────────────────────┐",
-            "outputColor": "red"
-        },
-
-        {
-            "type": "de",
-            "key": " DE",
-            "keyColor": "blue"
-        },
-
-        {
-            "type": "lm",
-            "key": "│ ├󰧨 LM",
-            "keyColor": "blue"
-        },
-
-        {
-            "type": "wm",
-            "key": "│ ├ WM",
-            "keyColor": "blue"
-        },
-
-        {
-            "type": "gpu",
-            "key": "│ ├󰊠 Driver",
-            "format": "{3}",
-            "keyColor": "blue"
-        },
-
-        {
-            "type": "wmtheme",
-            "key": "│ ├󰉼 Theme",
-            "keyColor": "blue"
-        },
-
-        {
-            "type": "battery",
-            "key": "└ └󰂄 Battery",
-            "keyColor": "blue"
-        },
-
-        {
-            "type": "custom",
-            "format": "└──────────────────────────────────────────────────────┘",
-            "outputColor": "red"
-        },
-
-        {
-            "type": "custom",
-            "format": "               \u001b[90m  \u001b[31m  \u001b[32m  \u001b[33m  \u001b[34m  \u001b[35m  \u001b[36m  \u001b[37m "
-        },
-
-        "break"
-    ]
+    { "type": "custom", "format": "{##e6ad5c}▲ {##a9c4e2}flight {##6b7f97}─────────────────────────────────────────────{#}" },
+    { "type": "os", "key": "  os", "format": "{pretty-name}  {##93a1b3}{arch}{#}" },
+    { "type": "kernel", "key": "  kernel", "format": "{release}" },
+    { "type": "wm", "key": "  desktop", "format": "{pretty-name} {version}  {##93a1b3}{protocol-name}{#}" },
+    { "type": "shell", "key": "  shell", "format": "{pretty-name} {##93a1b3}{version}{#}" },
+    { "type": "terminal", "key": "  terminal", "format": "{pretty-name} {##93a1b3}{version}{#}" },
+    { "type": "packages", "key": "  packages", "format": "{all}" },
+    { "type": "command", "key": "  installed", "text": "echo $(( ($(date +%s) - $(stat -c %W /)) / 86400 )) days ago" },
+    { "type": "uptime", "key": "  airborne", "format": "{formatted}" },
+    "break",
+    { "type": "custom", "key": " ", "format": "{##26303f}███{##3c4d66}███{##55708f}███{##7494b8}███{##9dbbdc}███{##dcebfb}███{##ffd08a}███{##e0913f}███{#}" }
+  ]
 }
