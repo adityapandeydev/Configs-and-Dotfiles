@@ -1,0 +1,43 @@
+# Desktop
+
+Hyprland plus our own Quickshell shell. `~/.config/hypr` points to `hypr/` here.
+
+**Go back to the old desktop:** `desktop/scripts/switch.sh old` (also works from a text console, CTRL+ALT+F3). It restores the old files from the git tag `old-desktop`.
+
+- `mockup/index.html`: the locked design. Follow it when changing anything.
+- `shell/`: bar, dock, launcher, dashboard, controls, notifications, volume/brightness pop-up, workspace rail, overview, wallpaper, files.
+- `hypr/`: Hyprland, idle and lock screen settings.
+- `scripts/try.sh`: opens it in a window over the current desktop. Use ALT instead of SUPER there.
+- `scripts/switch.sh new | old | status`: moves between this and the old desktop without logging out.
+- `scripts/shell.sh`: starts the shell, restarts it after a crash, and falls back to the old bar if it keeps crashing.
+- `packages/noctalia-qs/`: recipe for the program that runs the shell. If its log says it was "built against" an older Qt after a system update, raise `pkgrel` and run `makepkg -si` there.
+
+## Design rules
+
+1. Plain controls, no visual theme. What ties it together is motion.
+2. Everything grows out of the edge it belongs to and goes back the same way: top for time and controls, bottom for apps and wallpapers, right for notifications and volume, left for workspaces.
+3. One curve and one pace for all of it, in `shell/common/Motion.qml`. Leaving is quicker than arriving.
+4. Colours only from `shell/common/Theme.qml`. The accent comes from the wallpaper.
+
+## Keys (SUPER +)
+
+| Key | Action | Key | Action |
+|---|---|---|---|
+| R | Launcher and calculator | D | Hide or show the dock and workspaces |
+| O | Overview | N | Notifications |
+| A | Controls | W | Wallpapers |
+| SHIFT+D | Dashboard | X | Minimise (click the dock icon to restore) |
+| SHIFT+E | Files (look-only) | E | Dolphin |
+| C | Clipboard history | ESC | System panel (CachyOS icon) |
+
+Window, workspace and app keys are the same as before. The old theme menu (SHIFT+T) and bar toggle (SHIFT+B) are gone.
+Any key or script can run the same actions, for example:
+`qs -p ~/Aditya/Configs-and-Dotfiles/desktop/shell ipc call -- dock toggle`
+
+A window made fullscreen (F or SHIFT+F) hides everything, the bar too. Each screen edge brings back only its own panel: top the bar, left the workspaces, bottom the dock.
+
+Weather comes from open-meteo.com. Change the place with `ipc call -- weather place <name>`.
+
+The live shell reloads whenever a file in `shell/` changes, so try bigger changes in a copy first (`<copy>/scripts/try.sh`).
+
+Settings are kept in `~/.local/state/desktop/settings.json` (pinned apps, speed, minutes between wallpapers).
