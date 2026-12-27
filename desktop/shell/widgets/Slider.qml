@@ -12,7 +12,6 @@ Item {
     Behavior on shown { enabled: !area.pressed; Slide { duration: Motion.quick; easing.bezierCurve: Motion.plain } }
 
     Rectangle {
-        id: track
         anchors.verticalCenter: parent.verticalCenter
         width: parent.width; height: root.interactive ? (area.pressed ? 16 : 8) : 10
         radius: height / 2; color: Theme.raised

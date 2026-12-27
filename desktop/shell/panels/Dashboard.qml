@@ -25,7 +25,6 @@ Panel {
 
     // Month
     Rectangle {
-        id: cal
         readonly property real t: root.stage(0.15)
         x: 28 - 40 * (1 - t); opacity: t; anchors.verticalCenter: parent.verticalCenter
         width: 280; height: 340; radius: 20; color: Qt.alpha(Theme.raised, 0.55)
@@ -59,7 +58,6 @@ Panel {
 
     // Time
     Item {
-        id: hub
         readonly property real t: root.stage(0)
         anchors.horizontalCenter: parent.horizontalCenter; y: 20 + 25 * (1 - t); width: 380; height: parent.height
         opacity: t; scale: 0.85 + 0.15 * t

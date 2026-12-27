@@ -118,7 +118,6 @@ FloatingWindow {
             RowLayout {
                 Layout.fillWidth: true; Layout.fillHeight: true; Layout.margins: 12; Layout.topMargin: 0; spacing: 12
                 ListView {
-                    id: aboveList
                     Layout.preferredWidth: 200; Layout.fillHeight: true; clip: true; visible: win.path !== "/" && win.width > 900; opacity: 0.75
                     model: above; boundsBehavior: Flickable.StopAtBounds
                     delegate: Entry { chosen: filePath === win.path; onClicked: win.go(filePath) }

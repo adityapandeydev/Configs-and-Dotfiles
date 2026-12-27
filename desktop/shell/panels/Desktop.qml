@@ -48,7 +48,7 @@ PanelWindow {
         anchors.fill: parent
         Overview { id: overview; anchors.fill: parent; open: win.panel === "overview"; screen: win.screen }
 
-        Shifter { id: shifter; anchors.fill: parent; open: win.panel === "wallpaper" }
+        Shifter { anchors.fill: parent; open: win.panel === "wallpaper" }
 
         Shape {
             anchors.fill: parent
