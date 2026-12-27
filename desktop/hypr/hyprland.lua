@@ -26,7 +26,8 @@ hl.config({
     decoration = {
         rounding = 14,
         shadow = { enabled = true, range = 24, render_power = 3, color = "rgba(00000055)" },
-        blur = { enabled = false },
+        -- Frosted glass behind see-through windows, such as the terminal.
+        blur = { enabled = true, size = 10, passes = 4, noise = 0.02, contrast = 0.9, brightness = 0.75, vibrancy = 0.2 },
     },
     dwindle = { preserve_split = true },
     animations = { enabled = true },

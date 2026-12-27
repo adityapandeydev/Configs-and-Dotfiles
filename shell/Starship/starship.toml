@@ -1,25 +1,23 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-# A small card: the system icon on a tile, the details beside it, and you type next to the tile.
+# Separate capsules, like the groups in the top bar: a coloured end with an icon, then the text.
 #
-#   ▗▄▄▄▖   name   language   time
-#   ▐ 󰣇 ▌   folder   branch and changes
-#   ▝▀▀▀▘   ➜ ❯
+#   ( system | name )  ( folder )  ( branch, changes )  ( language ) ...  ( time )
+#   ➜ ❯
 #
+# Branch and languages only show where there are any.
 # The desktop fills the colours at the bottom in from the wallpaper and saves the result in
 # ~/.local/state/desktop/prompt.toml, which zsh uses. The ones here are for when that is missing.
 # Other designs are in prompts/. To try one in this window: export STARSHIP_CONFIG=<file>
 palette = "wallpaper"
 
 format = """
-[▗▄▄▄▖](fg:user)  $username$c$rust$golang$nodejs$python$time
-[▐](fg:user)[ ](bg:user)$os[ ](bg:user)[▌](fg:user)  $directory$git_branch$git_status
-[▝▀▀▀▘](fg:user)  $character"""
+$os$username$directory$git_branch$git_status$c$rust$golang$nodejs$python$time
+$character"""
 
 [os]
 disabled = false
-style = "bold bg:user fg:user_text"
-format = "[$symbol]($style)"
+format = "[](fg:user)[$symbol ](bg:user fg:user_text)"
 
 [os.symbols]
 Windows = ""
@@ -45,28 +43,28 @@ RedHatEnterprise = "󱄛"
 
 [username]
 show_always = true
-style_user = "bold fg:ink"
-style_root = "bold fg:wrong"
-format = "[$user]($style)"
+style_user = "bold bg:body fg:body_text"
+style_root = "bold bg:body fg:wrong"
+format = "[ $user]($style)[](fg:body) "
 
 [directory]
-style = "bold fg:folder"
+style = "bold bg:body fg:body_text"
 read_only = " 󰌾"
-read_only_style = "fg:quiet"
-format = "[$path]($style)[$read_only]($read_only_style)"
+read_only_style = "bg:body fg:body_quiet"
+format = "[](fg:folder)[󰉋 ](bg:folder fg:folder_text)[ $path]($style)[$read_only]($read_only_style)[](fg:body) "
 
 [git_branch]
-format = "[    $branch](fg:label)"
+format = "[](fg:user)[ ](bg:user fg:user_text)[ $branch](bold bg:body fg:body_text)"
 
 [git_status]
-format = "[( $all_status$ahead_behind)](fg:quiet)"
+format = "[$all_status$ahead_behind](bg:body fg:body_quiet)[](fg:body) "
 up_to_date = " ✓"
 untracked = " ?$count"
 stashed = " \\$$count"
 modified = " !$count"
 renamed = " »$count"
 deleted = " ✘$count"
-staged = " ++$count"
+staged = " +$count"
 conflicted = " =$count"
 ahead = " ⇡$count"
 behind = " ⇣$count"
@@ -75,7 +73,7 @@ diverged = " ⇡$ahead_count ⇣$behind_count"
 [time]
 disabled = false
 time_format = "%R"
-format = "[    $time](fg:quiet)"
+format = "[](fg:user)[ ](bg:user fg:user_text)[ $time](bg:body fg:body_text)[](fg:body)"
 
 [character]
 success_symbol = "[[➜](bold fg:arrow) ❯](fg:arrow)"
@@ -83,30 +81,31 @@ error_symbol = "[[➜](bold fg:wrong) ❯](fg:arrow)"
 
 [c]
 symbol = ""
-format = "[  $symbol( $version)](fg:label)"
+format = "[](fg:folder)[$symbol ](bg:folder fg:folder_text)[( $version)](bg:body fg:body_text)[](fg:body) "
 
 [rust]
 symbol = ""
-format = "[  $symbol( $version)](fg:label)"
+format = "[](fg:folder)[$symbol ](bg:folder fg:folder_text)[( $version)](bg:body fg:body_text)[](fg:body) "
 
 [golang]
 symbol = ""
-format = "[  $symbol( $version)](fg:label)"
+format = "[](fg:folder)[$symbol ](bg:folder fg:folder_text)[( $version)](bg:body fg:body_text)[](fg:body) "
 
 [nodejs]
 symbol = ""
-format = "[  $symbol( $version)](fg:label)"
+format = "[](fg:folder)[$symbol ](bg:folder fg:folder_text)[( $version)](bg:body fg:body_text)[](fg:body) "
 
 [python]
 symbol = ""
-format = "[  $symbol( $version)](fg:label)"
+format = "[](fg:folder)[$symbol ](bg:folder fg:folder_text)[( $version)](bg:body fg:body_text)[](fg:body) "
 
 [palettes.wallpaper]
 user = "#f6c177"
 user_text = "#191724"
-folder = "#f6c177"
-ink = "#e0def4"
-label = "#9ccfd8"
-quiet = "#a6a1c4"
+folder = "#9ccfd8"
+folder_text = "#191724"
+body = "#312e45"
+body_text = "#e0def4"
+body_quiet = "#b5b0d0"
 arrow = "#9ccfd8"
 wrong = "#eb6f92"

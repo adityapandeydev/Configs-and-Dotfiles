@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Effects
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland
@@ -84,7 +85,10 @@ Item {
     Item {
         id: fresh
         width: root.width; height: root.height; visible: false
-        Image { anchors.fill: parent; fillMode: Image.PreserveAspectCrop; asynchronous: true; cache: false; sourceSize: Qt.size(root.pixels.width, 0); source: Settings.wallpaper ? "file://" + Settings.wallpaper : "" }
+        Image { id: paper; anchors.fill: parent; fillMode: Image.PreserveAspectCrop; asynchronous: true; cache: false; sourceSize: Qt.size(root.pixels.width, 0); source: Settings.wallpaper ? "file://" + Settings.wallpaper : "" }
+        // Hyprland blurs what is behind see-through windows, so the globe does too.
+        MultiEffect { id: haze; width: 384; height: 216; visible: false; source: root.busy ? paper : null; blurEnabled: true; blur: 1; blurMax: 24; autoPaddingEnabled: false }
+        ShaderEffectSource { id: soft; width: 1; height: 1; visible: false; sourceItem: root.busy ? haze : null; smooth: true }
         Repeater {
             model: ScriptModel { values: root.busy ? Hyprland.toplevels.values.filter(t => t.workspace?.id === root.target) : [] }
             ShaderEffect {
@@ -96,6 +100,9 @@ Item {
                 readonly property real radius: whole ? 0 : 14
                 readonly property size size: Qt.size(width, height)
                 readonly property color line: info?.focusHistoryID === 0 ? "#66f2f3f5" : "#14ffffff"
+                readonly property point origin: Qt.point(x, y)
+                readonly property size screen: Qt.size(root.width, root.height)
+                readonly property var behind: soft
                 readonly property var source: ShaderEffectSource { sourceItem: picture; hideSource: true }
                 x: (info?.at?.[0] ?? 0) - (root.monitor?.x ?? 0) - edge; y: (info?.at?.[1] ?? 0) - (root.monitor?.y ?? 0) - edge
                 width: (info?.size?.[0] ?? 0) + edge * 2; height: (info?.size?.[1] ?? 0) + edge * 2

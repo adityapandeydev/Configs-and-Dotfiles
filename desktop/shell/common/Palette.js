@@ -98,6 +98,9 @@ function prompt(list) {
     block("git", 0.46, main, h)
     block("code", 0.36, main * 0.8, h)
     block("clock", 0.42, pop * 0.65, H)
+    out.body = hex(0.30, main * 0.6, h)
+    out.body_text = readable(0.95, 0.012, h, [out.body], 8, true)
+    out.body_quiet = readable(0.78, 0.04, h, [out.body], 5, true)
     out.arrow = readable(0.80, pop, H, [ground], 6, true)
     out.wrong = readable(0.70, 0.19, 24, [ground], 5, true)
     return out
